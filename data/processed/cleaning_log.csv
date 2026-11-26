@@ -1,0 +1,16 @@
+dataset,issue,action,records_affected
+sensors,duplicate packets,dropped,60
+sensors,noise spikes (> 110 dB),set to NaN,43
+sensors,vibration spikes (> 12 mm/s),set to NaN,34
+sensors,dust spikes (> 3x rolling median),set to NaN,25
+sensors,missing readings + removed spikes (short gaps <= 6 h),linear interpolation,3932
+sensors,sensor outage blocks (long gaps),filled with zone-hour median,236
+gps,dropped fixes (NaN coordinates),interpolated,1834
+gps,GPS spikes (poor accuracy / outside site fence),replaced by interpolation,2705
+gps,positions clipped to assigned zone + smoothed,rolling median(3),181120
+budget,decimal-slip entries (x10 or /10),corrected by factor 10,15
+budget,missing actual cost,"planned x median ratio (contractor, category)",27
+equipment,fuel meter errors (> 3x expected),replaced by expected fuel,7
+equipment,missing fuel logs,replaced by expected fuel,32
+incidents,missing estimated cost,median cost of same severity,9
+incidents,reporting delay blank (incident not reported),kept as NaN (needed for Stage 5 bias audit),51

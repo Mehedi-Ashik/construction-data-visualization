@@ -1,0 +1,261 @@
+incident_id,timestamp,zone,contractor,incident_type,severity,injured_workers,estimated_cost_bdt,reported_to_hse,reporting_delay_hours,cost_imputed,date,hour,severity_rank
+INC-0001,2026-01-01 09:23:00,Z5-Material-Store,BuildRight Ltd,Forklift collision,Near-miss,0,6022.0,1,34.0,0,2026-01-01,9,0
+INC-0002,2026-01-02 02:54:00,Z1-Excavation,Jamuna Const.,Slip/Fall,Near-miss,0,8153.0,0,,0,2026-01-02,2,0
+INC-0003,2026-01-02 11:47:00,Z2-Foundation,BuildRight Ltd,Slip/Fall,Minor,1,19677.0,1,0.5,0,2026-01-02,11,1
+INC-0004,2026-01-03 10:36:00,Z1-Excavation,BuildRight Ltd,Equipment collision,Near-miss,0,2724.0,1,3.2,0,2026-01-03,10,0
+INC-0005,2026-01-04 14:21:00,Z3-Crane-Lifting,BuildRight Ltd,Crane overload,Major,1,164395.0,1,1.6,0,2026-01-04,14,2
+INC-0006,2026-01-08 01:54:00,Z4-Scaffolding,BuildRight Ltd,Struck-by object,Major,2,204014.0,1,3.1,0,2026-01-08,1,2
+INC-0007,2026-01-08 10:44:00,Z4-Scaffolding,Meghna Infra,Struck-by object,Major,1,345713.0,1,9.1,0,2026-01-08,10,2
+INC-0008,2026-01-08 15:01:00,Z1-Excavation,BuildRight Ltd,Slip/Fall,Near-miss,0,4675.0,1,2.5,0,2026-01-08,15,0
+INC-0009,2026-01-08 15:45:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Major,4,267658.0,1,10.4,0,2026-01-08,15,2
+INC-0010,2026-01-08 16:56:00,Z1-Excavation,Jamuna Const.,Slip/Fall,Major,2,120637.0,1,0.2,0,2026-01-08,16,2
+INC-0011,2026-01-10 08:51:00,Z6-Electrical,BuildRight Ltd,Arc flash,Near-miss,0,3516.0,0,,0,2026-01-10,8,0
+INC-0012,2026-01-11 12:27:00,Z6-Electrical,Padma Builders,Cable trip,Major,1,352090.0,1,1.9,0,2026-01-11,12,2
+INC-0013,2026-01-11 23:10:00,Z1-Excavation,BuildRight Ltd,Slip/Fall,Near-miss,0,4442.0,1,7.7,0,2026-01-11,23,0
+INC-0014,2026-01-12 13:40:00,Z1-Excavation,Jamuna Const.,Equipment collision,Major,4,285862.0,1,4.5,0,2026-01-12,13,2
+INC-0015,2026-01-12 18:41:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Minor,1,34634.0,1,53.0,0,2026-01-12,18,1
+INC-0016,2026-01-13 20:36:00,Z3-Crane-Lifting,Jamuna Const.,Struck-by object,Minor,1,27365.0,1,17.4,0,2026-01-13,20,1
+INC-0017,2026-01-14 01:05:00,Z4-Scaffolding,Jamuna Const.,Struck-by object,Minor,1,22767.0,1,2.4,0,2026-01-14,1,1
+INC-0018,2026-01-14 14:59:00,Z5-Material-Store,BuildRight Ltd,Manual handling injury,Major,2,227714.0,1,0.6,0,2026-01-14,14,2
+INC-0019,2026-01-14 16:12:00,Z4-Scaffolding,Padma Builders,Scaffold failure,Near-miss,0,5770.0,1,6.9,0,2026-01-14,16,0
+INC-0020,2026-01-15 01:20:00,Z1-Excavation,Jamuna Const.,Equipment collision,Minor,1,27388.0,1,3.8,0,2026-01-15,1,1
+INC-0021,2026-01-15 02:32:00,Z6-Electrical,Meghna Infra,Electric shock,Minor,1,19828.0,0,,0,2026-01-15,2,1
+INC-0022,2026-01-15 14:51:00,Z3-Crane-Lifting,Padma Builders,Dropped load,Near-miss,0,3405.0,1,21.6,0,2026-01-15,14,0
+INC-0023,2026-01-18 10:26:00,Z4-Scaffolding,BuildRight Ltd,Struck-by object,Major,2,415940.0,1,4.5,0,2026-01-18,10,2
+INC-0024,2026-01-19 09:08:00,Z1-Excavation,Meghna Infra,Trench collapse,Near-miss,0,5697.0,1,31.5,0,2026-01-19,9,0
+INC-0025,2026-01-22 09:53:00,Z1-Excavation,BuildRight Ltd,Equipment collision,Minor,1,31188.0,1,2.3,0,2026-01-22,9,1
+INC-0026,2026-01-22 15:48:00,Z4-Scaffolding,Meghna Infra,Scaffold failure,Near-miss,0,3929.0,1,4.0,0,2026-01-22,15,0
+INC-0027,2026-01-22 19:01:00,Z1-Excavation,BuildRight Ltd,Equipment collision,Minor,1,20937.0,1,0.8,0,2026-01-22,19,1
+INC-0028,2026-01-24 03:01:00,Z5-Material-Store,Padma Builders,Manual handling injury,Minor,1,33988.0,1,9.0,0,2026-01-24,3,1
+INC-0029,2026-01-26 08:46:00,Z4-Scaffolding,Jamuna Const.,Fall from height,Near-miss,0,5497.0,1,29.5,0,2026-01-26,8,0
+INC-0030,2026-01-26 09:30:00,Z1-Excavation,Padma Builders,Trench collapse,Minor,1,23474.0,0,,0,2026-01-26,9,1
+INC-0031,2026-01-26 12:28:00,Z4-Scaffolding,Padma Builders,Struck-by object,Near-miss,0,9798.0,1,5.8,0,2026-01-26,12,0
+INC-0032,2026-01-29 14:13:00,Z2-Foundation,Meghna Infra,Slip/Fall,Near-miss,0,10436.0,0,,0,2026-01-29,14,0
+INC-0033,2026-01-29 19:20:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Near-miss,0,7697.0,1,8.4,0,2026-01-29,19,0
+INC-0034,2026-01-31 10:54:00,Z3-Crane-Lifting,Meghna Infra,Struck-by object,Near-miss,0,4536.0,1,6.8,0,2026-01-31,10,0
+INC-0035,2026-02-02 13:14:00,Z1-Excavation,Padma Builders,Slip/Fall,Minor,1,26155.0,1,12.0,1,2026-02-02,13,1
+INC-0036,2026-02-03 11:29:00,Z2-Foundation,Jamuna Const.,Slip/Fall,Critical,2,1497281.0,1,0.8,0,2026-02-03,11,3
+INC-0037,2026-02-03 12:07:00,Z4-Scaffolding,Jamuna Const.,Scaffold failure,Major,2,252388.0,1,1.0,0,2026-02-03,12,2
+INC-0038,2026-02-08 08:33:00,Z2-Foundation,Meghna Infra,Equipment collision,Major,1,405154.0,1,2.7,0,2026-02-08,8,2
+INC-0039,2026-02-08 11:43:00,Z3-Crane-Lifting,Jamuna Const.,Crane overload,Near-miss,0,5947.0,1,2.3,0,2026-02-08,11,0
+INC-0040,2026-02-08 17:51:00,Z6-Electrical,Padma Builders,Cable trip,Minor,1,26155.0,1,0.7,1,2026-02-08,17,1
+INC-0041,2026-02-08 19:14:00,Z6-Electrical,BuildRight Ltd,Electric shock,Near-miss,0,6649.0,0,,0,2026-02-08,19,0
+INC-0042,2026-02-09 08:36:00,Z1-Excavation,Padma Builders,Trench collapse,Near-miss,0,9679.0,0,,0,2026-02-09,8,0
+INC-0043,2026-02-09 12:17:00,Z5-Material-Store,BuildRight Ltd,Forklift collision,Near-miss,0,6679.0,1,2.4,0,2026-02-09,12,0
+INC-0044,2026-02-10 09:29:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Near-miss,0,3252.0,0,,0,2026-02-10,9,0
+INC-0045,2026-02-11 11:05:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Near-miss,0,11351.0,1,33.3,0,2026-02-11,11,0
+INC-0046,2026-02-12 17:31:00,Z6-Electrical,BuildRight Ltd,Electric shock,Minor,1,31283.0,1,6.6,0,2026-02-12,17,1
+INC-0047,2026-02-13 09:21:00,Z4-Scaffolding,BuildRight Ltd,Fall from height,Minor,1,26155.0,1,7.0,1,2026-02-13,9,1
+INC-0048,2026-02-16 06:39:00,Z3-Crane-Lifting,Meghna Infra,Dropped load,Major,2,215977.0,1,1.2,0,2026-02-16,6,2
+INC-0049,2026-02-17 07:09:00,Z3-Crane-Lifting,Padma Builders,Dropped load,Near-miss,0,6354.0,0,,0,2026-02-17,7,0
+INC-0050,2026-02-17 11:37:00,Z2-Foundation,Jamuna Const.,Equipment collision,Near-miss,0,8136.0,1,17.0,0,2026-02-17,11,0
+INC-0051,2026-02-18 01:13:00,Z3-Crane-Lifting,Meghna Infra,Struck-by object,Near-miss,0,8214.0,1,0.8,0,2026-02-18,1,0
+INC-0052,2026-02-18 06:24:00,Z4-Scaffolding,Meghna Infra,Scaffold failure,Near-miss,0,3190.0,0,,0,2026-02-18,6,0
+INC-0053,2026-02-18 15:10:00,Z2-Foundation,Meghna Infra,Equipment collision,Minor,1,11755.0,0,,0,2026-02-18,15,1
+INC-0054,2026-02-18 16:48:00,Z4-Scaffolding,Meghna Infra,Fall from height,Near-miss,0,5901.0,0,,0,2026-02-18,16,0
+INC-0055,2026-02-19 16:07:00,Z2-Foundation,Meghna Infra,Slip/Fall,Near-miss,0,2844.0,0,,0,2026-02-19,16,0
+INC-0056,2026-02-19 18:34:00,Z4-Scaffolding,Meghna Infra,Scaffold failure,Minor,1,46451.0,1,5.1,0,2026-02-19,18,1
+INC-0057,2026-02-22 03:02:00,Z1-Excavation,Jamuna Const.,Slip/Fall,Near-miss,0,9048.0,1,13.1,0,2026-02-22,3,0
+INC-0058,2026-02-22 07:17:00,Z2-Foundation,Jamuna Const.,Concrete burn,Near-miss,0,6897.0,1,29.7,0,2026-02-22,7,0
+INC-0059,2026-02-23 16:56:00,Z2-Foundation,Meghna Infra,Slip/Fall,Minor,1,35461.0,1,0.1,0,2026-02-23,16,1
+INC-0060,2026-02-23 18:52:00,Z4-Scaffolding,Jamuna Const.,Fall from height,Minor,1,34266.0,1,0.1,0,2026-02-23,18,1
+INC-0061,2026-02-24 16:37:00,Z3-Crane-Lifting,Jamuna Const.,Dropped load,Near-miss,0,4234.0,0,,0,2026-02-24,16,0
+INC-0062,2026-02-24 20:45:00,Z1-Excavation,BuildRight Ltd,Equipment collision,Critical,3,1455128.0,1,0.0,0,2026-02-24,20,3
+INC-0063,2026-02-25 00:28:00,Z1-Excavation,Meghna Infra,Trench collapse,Critical,2,2008271.0,1,1.1,0,2026-02-25,0,3
+INC-0064,2026-02-25 06:38:00,Z4-Scaffolding,Padma Builders,Scaffold failure,Critical,2,701774.0,1,0.5,0,2026-02-25,6,3
+INC-0065,2026-02-25 16:25:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Minor,1,35317.0,1,25.0,0,2026-02-25,16,1
+INC-0066,2026-02-26 09:11:00,Z2-Foundation,Meghna Infra,Concrete burn,Near-miss,0,4313.0,1,29.4,0,2026-02-26,9,0
+INC-0067,2026-02-26 14:28:00,Z4-Scaffolding,Padma Builders,Fall from height,Major,3,73026.0,1,5.3,0,2026-02-26,14,2
+INC-0068,2026-02-28 18:57:00,Z2-Foundation,Meghna Infra,Equipment collision,Near-miss,0,4256.0,1,6.1,0,2026-02-28,18,0
+INC-0069,2026-03-01 15:51:00,Z3-Crane-Lifting,Meghna Infra,Dropped load,Near-miss,0,5191.0,1,5.0,1,2026-03-01,15,0
+INC-0070,2026-03-03 17:19:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Major,1,217099.0,0,,0,2026-03-03,17,2
+INC-0071,2026-03-04 08:02:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Minor,1,40445.0,1,28.7,0,2026-03-04,8,1
+INC-0072,2026-03-05 08:59:00,Z2-Foundation,BuildRight Ltd,Equipment collision,Near-miss,0,6943.0,0,,0,2026-03-05,8,0
+INC-0073,2026-03-05 14:06:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Near-miss,0,5191.0,1,43.6,1,2026-03-05,14,0
+INC-0074,2026-03-07 07:35:00,Z1-Excavation,Padma Builders,Trench collapse,Critical,2,943460.0,1,0.2,0,2026-03-07,7,3
+INC-0075,2026-03-07 15:52:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Minor,1,19374.0,1,3.1,0,2026-03-07,15,1
+INC-0076,2026-03-07 16:56:00,Z4-Scaffolding,Padma Builders,Struck-by object,Critical,1,1650882.0,1,1.7,0,2026-03-07,16,3
+INC-0077,2026-03-10 06:32:00,Z6-Electrical,BuildRight Ltd,Electric shock,Critical,2,891419.0,1,1.6,0,2026-03-10,6,3
+INC-0078,2026-03-10 12:24:00,Z3-Crane-Lifting,Meghna Infra,Dropped load,Near-miss,0,10176.0,0,,0,2026-03-10,12,0
+INC-0079,2026-03-10 14:03:00,Z3-Crane-Lifting,Jamuna Const.,Struck-by object,Major,2,318167.0,1,0.4,0,2026-03-10,14,2
+INC-0080,2026-03-10 15:07:00,Z3-Crane-Lifting,BuildRight Ltd,Dropped load,Major,1,397471.0,1,1.9,0,2026-03-10,15,2
+INC-0081,2026-03-11 10:38:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Near-miss,0,6106.0,0,,0,2026-03-11,10,0
+INC-0082,2026-03-11 11:26:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Major,1,181144.0,1,17.6,0,2026-03-11,11,2
+INC-0083,2026-03-11 15:59:00,Z1-Excavation,Padma Builders,Slip/Fall,Near-miss,0,3721.0,1,2.6,0,2026-03-11,15,0
+INC-0084,2026-03-11 15:59:00,Z3-Crane-Lifting,BuildRight Ltd,Dropped load,Near-miss,0,2409.0,0,,0,2026-03-11,15,0
+INC-0085,2026-03-12 09:28:00,Z5-Material-Store,BuildRight Ltd,Manual handling injury,Near-miss,0,5269.0,0,,0,2026-03-12,9,0
+INC-0086,2026-03-12 15:36:00,Z2-Foundation,Padma Builders,Equipment collision,Minor,1,11485.0,1,7.8,0,2026-03-12,15,1
+INC-0087,2026-03-12 16:30:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Near-miss,0,3859.0,1,26.0,0,2026-03-12,16,0
+INC-0088,2026-03-13 04:01:00,Z1-Excavation,Padma Builders,Equipment collision,Near-miss,0,4739.0,1,24.8,0,2026-03-13,4,0
+INC-0089,2026-03-13 05:10:00,Z6-Electrical,Meghna Infra,Electric shock,Minor,1,33229.0,1,7.8,0,2026-03-13,5,1
+INC-0090,2026-03-13 12:34:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Near-miss,0,9947.0,0,,0,2026-03-13,12,0
+INC-0091,2026-03-14 12:23:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Critical,2,1224856.0,1,0.9,0,2026-03-14,12,3
+INC-0092,2026-03-15 05:11:00,Z4-Scaffolding,Padma Builders,Scaffold failure,Minor,1,23528.0,1,4.2,0,2026-03-15,5,1
+INC-0093,2026-03-15 10:26:00,Z4-Scaffolding,Jamuna Const.,Fall from height,Minor,1,17892.0,0,,0,2026-03-15,10,1
+INC-0094,2026-03-16 23:30:00,Z3-Crane-Lifting,Meghna Infra,Dropped load,Major,2,411034.0,1,10.8,0,2026-03-16,23,2
+INC-0095,2026-03-17 10:23:00,Z3-Crane-Lifting,BuildRight Ltd,Dropped load,Critical,2,1328180.0,1,2.9,0,2026-03-17,10,3
+INC-0096,2026-03-18 14:23:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Near-miss,0,3893.0,1,22.5,0,2026-03-18,14,0
+INC-0097,2026-03-18 23:54:00,Z4-Scaffolding,Padma Builders,Struck-by object,Near-miss,0,1972.0,1,6.1,0,2026-03-18,23,0
+INC-0098,2026-03-19 01:33:00,Z3-Crane-Lifting,Meghna Infra,Struck-by object,Near-miss,0,3717.0,1,53.4,0,2026-03-19,1,0
+INC-0099,2026-03-19 16:19:00,Z1-Excavation,BuildRight Ltd,Equipment collision,Minor,1,35435.0,1,3.9,0,2026-03-19,16,1
+INC-0100,2026-03-21 04:00:00,Z3-Crane-Lifting,Meghna Infra,Struck-by object,Major,1,285395.0,1,1.9,0,2026-03-21,4,2
+INC-0101,2026-03-21 08:51:00,Z3-Crane-Lifting,Jamuna Const.,Struck-by object,Near-miss,0,5858.0,1,10.0,0,2026-03-21,8,0
+INC-0102,2026-03-21 10:17:00,Z2-Foundation,Jamuna Const.,Equipment collision,Major,2,181729.0,1,3.4,0,2026-03-21,10,2
+INC-0103,2026-03-22 12:48:00,Z4-Scaffolding,Padma Builders,Fall from height,Major,1,173723.0,1,0.3,0,2026-03-22,12,2
+INC-0104,2026-03-22 14:35:00,Z3-Crane-Lifting,BuildRight Ltd,Struck-by object,Near-miss,0,7190.0,1,2.3,0,2026-03-22,14,0
+INC-0105,2026-03-23 17:12:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Major,2,559218.0,1,0.5,0,2026-03-23,17,2
+INC-0106,2026-03-24 13:03:00,Z4-Scaffolding,Meghna Infra,Fall from height,Near-miss,0,5539.0,1,26.8,0,2026-03-24,13,0
+INC-0107,2026-03-25 13:11:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Near-miss,0,5125.0,1,3.6,0,2026-03-25,13,0
+INC-0108,2026-03-25 13:17:00,Z4-Scaffolding,Jamuna Const.,Scaffold failure,Near-miss,0,6627.0,1,6.0,0,2026-03-25,13,0
+INC-0109,2026-03-26 15:08:00,Z3-Crane-Lifting,Jamuna Const.,Crane overload,Minor,1,28021.0,1,2.5,0,2026-03-26,15,1
+INC-0110,2026-03-26 15:34:00,Z4-Scaffolding,BuildRight Ltd,Fall from height,Near-miss,0,3791.0,1,6.3,0,2026-03-26,15,0
+INC-0111,2026-03-27 13:09:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Minor,1,19096.0,1,8.1,0,2026-03-27,13,1
+INC-0112,2026-03-27 17:31:00,Z1-Excavation,Padma Builders,Equipment collision,Near-miss,0,6693.0,1,15.5,0,2026-03-27,17,0
+INC-0113,2026-03-28 07:12:00,Z3-Crane-Lifting,Jamuna Const.,Struck-by object,Near-miss,0,6993.0,1,20.3,0,2026-03-28,7,0
+INC-0114,2026-03-28 12:29:00,Z2-Foundation,Jamuna Const.,Concrete burn,Near-miss,0,5881.0,1,33.3,0,2026-03-28,12,0
+INC-0115,2026-03-28 13:42:00,Z2-Foundation,Jamuna Const.,Equipment collision,Near-miss,0,3330.0,1,3.0,0,2026-03-28,13,0
+INC-0116,2026-03-28 15:33:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Minor,1,32838.0,1,16.8,0,2026-03-28,15,1
+INC-0117,2026-03-28 15:47:00,Z4-Scaffolding,Meghna Infra,Struck-by object,Minor,1,21658.0,1,8.0,0,2026-03-28,15,1
+INC-0118,2026-03-29 11:36:00,Z4-Scaffolding,Meghna Infra,Fall from height,Near-miss,0,9251.0,1,26.5,0,2026-03-29,11,0
+INC-0119,2026-03-30 11:08:00,Z6-Electrical,Padma Builders,Arc flash,Critical,1,1377780.0,1,1.2,1,2026-03-30,11,3
+INC-0120,2026-03-30 12:59:00,Z6-Electrical,Padma Builders,Cable trip,Near-miss,0,3285.0,1,37.3,0,2026-03-30,12,0
+INC-0121,2026-03-30 14:20:00,Z2-Foundation,BuildRight Ltd,Equipment collision,Critical,1,1519217.0,1,0.5,0,2026-03-30,14,3
+INC-0122,2026-03-31 22:34:00,Z2-Foundation,BuildRight Ltd,Slip/Fall,Near-miss,0,5275.0,1,14.6,0,2026-03-31,22,0
+INC-0123,2026-04-01 09:12:00,Z3-Crane-Lifting,Jamuna Const.,Struck-by object,Critical,2,1427379.0,1,0.4,0,2026-04-01,9,3
+INC-0124,2026-04-01 10:28:00,Z1-Excavation,Meghna Infra,Trench collapse,Major,3,143546.0,1,0.3,0,2026-04-01,10,2
+INC-0125,2026-04-01 11:09:00,Z3-Crane-Lifting,BuildRight Ltd,Dropped load,Major,1,169418.0,1,2.1,0,2026-04-01,11,2
+INC-0126,2026-04-02 11:14:00,Z6-Electrical,Meghna Infra,Cable trip,Minor,1,11500.0,1,0.7,0,2026-04-02,11,1
+INC-0127,2026-04-02 12:30:00,Z1-Excavation,Meghna Infra,Trench collapse,Major,1,227520.0,1,5.0,1,2026-04-02,12,2
+INC-0128,2026-04-02 18:05:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Near-miss,0,4085.0,0,,0,2026-04-02,18,0
+INC-0129,2026-04-03 14:35:00,Z3-Crane-Lifting,Meghna Infra,Dropped load,Minor,1,21759.0,1,19.6,0,2026-04-03,14,1
+INC-0130,2026-04-04 04:31:00,Z4-Scaffolding,BuildRight Ltd,Scaffold failure,Near-miss,0,3551.0,1,3.2,0,2026-04-04,4,0
+INC-0131,2026-04-04 14:09:00,Z1-Excavation,Meghna Infra,Slip/Fall,Critical,1,1776424.0,1,1.9,0,2026-04-04,14,3
+INC-0132,2026-04-04 17:43:00,Z6-Electrical,Padma Builders,Arc flash,Near-miss,0,4964.0,1,42.8,0,2026-04-04,17,0
+INC-0133,2026-04-05 00:04:00,Z4-Scaffolding,Meghna Infra,Struck-by object,Near-miss,0,3549.0,1,21.6,0,2026-04-05,0,0
+INC-0134,2026-04-05 14:58:00,Z5-Material-Store,BuildRight Ltd,Manual handling injury,Minor,1,27769.0,1,1.7,0,2026-04-05,14,1
+INC-0135,2026-04-05 17:23:00,Z4-Scaffolding,Padma Builders,Scaffold failure,Near-miss,0,6921.0,1,15.9,0,2026-04-05,17,0
+INC-0136,2026-04-05 22:26:00,Z3-Crane-Lifting,Jamuna Const.,Crane overload,Near-miss,0,8420.0,0,,0,2026-04-05,22,0
+INC-0137,2026-04-06 15:25:00,Z4-Scaffolding,Meghna Infra,Struck-by object,Near-miss,0,3034.0,1,9.1,0,2026-04-06,15,0
+INC-0138,2026-04-07 08:10:00,Z3-Crane-Lifting,Jamuna Const.,Crane overload,Near-miss,0,2288.0,1,2.5,0,2026-04-07,8,0
+INC-0139,2026-04-07 22:07:00,Z2-Foundation,Meghna Infra,Equipment collision,Minor,1,26155.0,0,,1,2026-04-07,22,1
+INC-0140,2026-04-08 03:50:00,Z6-Electrical,Meghna Infra,Cable trip,Major,3,225489.0,1,2.6,0,2026-04-08,3,2
+INC-0141,2026-04-08 12:09:00,Z1-Excavation,Padma Builders,Slip/Fall,Major,2,309607.0,1,0.9,0,2026-04-08,12,2
+INC-0142,2026-04-08 13:26:00,Z4-Scaffolding,BuildRight Ltd,Struck-by object,Minor,1,41339.0,0,,0,2026-04-08,13,1
+INC-0143,2026-04-08 16:25:00,Z4-Scaffolding,BuildRight Ltd,Fall from height,Near-miss,0,9196.0,1,21.1,0,2026-04-08,16,0
+INC-0144,2026-04-09 11:26:00,Z3-Crane-Lifting,Padma Builders,Dropped load,Near-miss,0,5924.0,0,,0,2026-04-09,11,0
+INC-0145,2026-04-10 16:06:00,Z1-Excavation,Padma Builders,Trench collapse,Near-miss,0,6942.0,1,0.5,0,2026-04-10,16,0
+INC-0146,2026-04-10 18:21:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Near-miss,0,4584.0,1,68.2,0,2026-04-10,18,0
+INC-0147,2026-04-11 11:44:00,Z5-Material-Store,Jamuna Const.,Slip/Fall,Minor,1,39874.0,1,10.9,0,2026-04-11,11,1
+INC-0148,2026-04-11 12:42:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Near-miss,0,5142.0,1,30.5,0,2026-04-11,12,0
+INC-0149,2026-04-11 14:09:00,Z3-Crane-Lifting,BuildRight Ltd,Crane overload,Near-miss,0,5739.0,1,4.5,0,2026-04-11,14,0
+INC-0150,2026-04-11 22:16:00,Z1-Excavation,Meghna Infra,Trench collapse,Major,1,227520.0,1,4.7,0,2026-04-11,22,2
+INC-0151,2026-04-11 23:41:00,Z2-Foundation,BuildRight Ltd,Slip/Fall,Major,1,206823.0,1,1.2,0,2026-04-11,23,2
+INC-0152,2026-04-12 09:54:00,Z4-Scaffolding,Meghna Infra,Fall from height,Near-miss,0,6899.0,0,,0,2026-04-12,9,0
+INC-0153,2026-04-13 04:15:00,Z2-Foundation,Padma Builders,Equipment collision,Near-miss,0,3812.0,1,60.8,0,2026-04-13,4,0
+INC-0154,2026-04-14 11:44:00,Z3-Crane-Lifting,BuildRight Ltd,Struck-by object,Minor,1,19877.0,0,,0,2026-04-14,11,1
+INC-0155,2026-04-14 15:00:00,Z1-Excavation,Meghna Infra,Trench collapse,Minor,1,42934.0,1,0.8,0,2026-04-14,15,1
+INC-0156,2026-04-15 04:10:00,Z4-Scaffolding,Jamuna Const.,Fall from height,Major,5,448891.0,1,4.4,0,2026-04-15,4,2
+INC-0157,2026-04-16 16:41:00,Z4-Scaffolding,Meghna Infra,Struck-by object,Near-miss,0,6652.0,1,43.6,0,2026-04-16,16,0
+INC-0158,2026-04-16 21:45:00,Z4-Scaffolding,Jamuna Const.,Scaffold failure,Near-miss,0,4096.0,1,22.9,0,2026-04-16,21,0
+INC-0159,2026-04-17 22:08:00,Z2-Foundation,BuildRight Ltd,Concrete burn,Near-miss,0,9100.0,1,6.2,0,2026-04-17,22,0
+INC-0160,2026-04-21 14:24:00,Z3-Crane-Lifting,BuildRight Ltd,Crane overload,Near-miss,0,3393.0,0,,0,2026-04-21,14,0
+INC-0161,2026-04-21 14:29:00,Z4-Scaffolding,Jamuna Const.,Struck-by object,Major,1,138155.0,1,1.1,0,2026-04-21,14,2
+INC-0162,2026-04-21 19:57:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Minor,1,13904.0,1,12.8,0,2026-04-21,19,1
+INC-0163,2026-04-23 15:03:00,Z4-Scaffolding,Padma Builders,Struck-by object,Near-miss,0,6197.0,1,75.0,0,2026-04-23,15,0
+INC-0164,2026-04-24 04:11:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Critical,2,1288119.0,1,0.3,0,2026-04-24,4,3
+INC-0165,2026-04-24 23:27:00,Z1-Excavation,Padma Builders,Equipment collision,Minor,1,53706.0,1,7.2,0,2026-04-24,23,1
+INC-0166,2026-04-25 10:54:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Near-miss,0,6015.0,0,,0,2026-04-25,10,0
+INC-0167,2026-04-25 14:49:00,Z4-Scaffolding,Padma Builders,Scaffold failure,Critical,1,2063912.0,1,3.0,0,2026-04-25,14,3
+INC-0168,2026-04-26 03:37:00,Z1-Excavation,BuildRight Ltd,Slip/Fall,Minor,1,11003.0,1,6.1,0,2026-04-26,3,1
+INC-0169,2026-04-26 21:11:00,Z3-Crane-Lifting,Jamuna Const.,Dropped load,Minor,1,36685.0,1,2.2,0,2026-04-26,21,1
+INC-0170,2026-04-27 09:28:00,Z4-Scaffolding,Meghna Infra,Scaffold failure,Minor,1,37121.0,1,1.2,0,2026-04-27,9,1
+INC-0171,2026-04-27 13:04:00,Z4-Scaffolding,Jamuna Const.,Scaffold failure,Near-miss,0,8476.0,1,4.0,0,2026-04-27,13,0
+INC-0172,2026-04-27 13:59:00,Z2-Foundation,Padma Builders,Concrete burn,Near-miss,0,13592.0,1,2.4,0,2026-04-27,13,0
+INC-0173,2026-04-28 01:59:00,Z3-Crane-Lifting,BuildRight Ltd,Crane overload,Critical,1,749897.0,1,0.1,0,2026-04-28,1,3
+INC-0174,2026-04-28 15:18:00,Z3-Crane-Lifting,Meghna Infra,Dropped load,Near-miss,0,5415.0,1,5.5,0,2026-04-28,15,0
+INC-0175,2026-04-30 13:06:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Minor,1,21097.0,1,0.5,0,2026-04-30,13,1
+INC-0176,2026-05-02 01:38:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Major,3,465165.0,1,0.5,0,2026-05-02,1,2
+INC-0177,2026-05-03 22:25:00,Z1-Excavation,Padma Builders,Equipment collision,Near-miss,0,2934.0,1,3.8,0,2026-05-03,22,0
+INC-0178,2026-05-04 10:52:00,Z3-Crane-Lifting,Padma Builders,Struck-by object,Near-miss,0,6150.0,1,10.1,0,2026-05-04,10,0
+INC-0179,2026-05-04 13:00:00,Z3-Crane-Lifting,Jamuna Const.,Crane overload,Major,2,172309.0,1,1.5,0,2026-05-04,13,2
+INC-0180,2026-05-06 16:15:00,Z5-Material-Store,Jamuna Const.,Manual handling injury,Near-miss,0,4772.0,0,,0,2026-05-06,16,0
+INC-0181,2026-05-06 23:59:00,Z6-Electrical,Meghna Infra,Cable trip,Near-miss,0,7627.0,1,3.6,0,2026-05-06,23,0
+INC-0182,2026-05-07 08:21:00,Z6-Electrical,Jamuna Const.,Arc flash,Minor,1,32897.0,1,5.7,0,2026-05-07,8,1
+INC-0183,2026-05-07 13:50:00,Z6-Electrical,Meghna Infra,Electric shock,Minor,1,42368.0,1,13.6,0,2026-05-07,13,1
+INC-0184,2026-05-07 14:23:00,Z3-Crane-Lifting,BuildRight Ltd,Dropped load,Near-miss,0,7074.0,1,11.8,0,2026-05-07,14,0
+INC-0185,2026-05-07 15:52:00,Z6-Electrical,Padma Builders,Arc flash,Major,3,372958.0,1,16.4,0,2026-05-07,15,2
+INC-0186,2026-05-07 19:15:00,Z1-Excavation,BuildRight Ltd,Equipment collision,Near-miss,0,4670.0,1,2.4,0,2026-05-07,19,0
+INC-0187,2026-05-09 07:18:00,Z4-Scaffolding,Meghna Infra,Fall from height,Near-miss,0,3604.0,1,45.0,0,2026-05-09,7,0
+INC-0188,2026-05-09 11:48:00,Z3-Crane-Lifting,Meghna Infra,Crane overload,Near-miss,0,3112.0,0,,0,2026-05-09,11,0
+INC-0189,2026-05-12 15:09:00,Z6-Electrical,Meghna Infra,Cable trip,Near-miss,0,5739.0,1,1.1,0,2026-05-12,15,0
+INC-0190,2026-05-13 09:48:00,Z3-Crane-Lifting,Padma Builders,Dropped load,Near-miss,0,4795.0,1,7.7,0,2026-05-13,9,0
+INC-0191,2026-05-13 10:38:00,Z6-Electrical,Meghna Infra,Arc flash,Major,1,259182.0,1,1.2,0,2026-05-13,10,2
+INC-0192,2026-05-13 15:42:00,Z4-Scaffolding,Padma Builders,Fall from height,Near-miss,0,4732.0,0,,0,2026-05-13,15,0
+INC-0193,2026-05-13 22:50:00,Z1-Excavation,BuildRight Ltd,Trench collapse,Minor,1,34686.0,1,3.2,0,2026-05-13,22,1
+INC-0194,2026-05-14 06:31:00,Z5-Material-Store,Padma Builders,Forklift collision,Near-miss,0,4903.0,0,,0,2026-05-14,6,0
+INC-0195,2026-05-16 10:21:00,Z6-Electrical,Padma Builders,Cable trip,Near-miss,0,6364.0,1,27.3,0,2026-05-16,10,0
+INC-0196,2026-05-16 11:19:00,Z6-Electrical,BuildRight Ltd,Arc flash,Major,2,201251.0,1,3.5,0,2026-05-16,11,2
+INC-0197,2026-05-16 13:48:00,Z4-Scaffolding,BuildRight Ltd,Struck-by object,Near-miss,0,5191.0,1,2.4,0,2026-05-16,13,0
+INC-0198,2026-05-16 17:18:00,Z6-Electrical,Padma Builders,Cable trip,Minor,1,12213.0,1,53.1,0,2026-05-16,17,1
+INC-0199,2026-05-16 17:21:00,Z4-Scaffolding,Jamuna Const.,Scaffold failure,Near-miss,0,3560.0,0,,0,2026-05-16,17,0
+INC-0200,2026-05-16 23:19:00,Z2-Foundation,Jamuna Const.,Concrete burn,Minor,1,22822.0,1,7.0,0,2026-05-16,23,1
+INC-0201,2026-05-18 18:01:00,Z6-Electrical,Padma Builders,Arc flash,Major,2,396572.0,1,1.5,0,2026-05-18,18,2
+INC-0202,2026-05-19 02:25:00,Z4-Scaffolding,Padma Builders,Scaffold failure,Near-miss,0,5204.0,1,33.6,0,2026-05-19,2,0
+INC-0203,2026-05-19 09:22:00,Z6-Electrical,Padma Builders,Cable trip,Near-miss,0,4994.0,0,,0,2026-05-19,9,0
+INC-0204,2026-05-20 09:33:00,Z4-Scaffolding,Jamuna Const.,Fall from height,Near-miss,0,3139.0,1,3.8,0,2026-05-20,9,0
+INC-0205,2026-05-20 21:23:00,Z1-Excavation,Jamuna Const.,Equipment collision,Near-miss,0,1737.0,0,,0,2026-05-20,21,0
+INC-0206,2026-05-21 05:32:00,Z3-Crane-Lifting,Meghna Infra,Struck-by object,Minor,1,12018.0,0,,0,2026-05-21,5,1
+INC-0207,2026-05-21 11:28:00,Z6-Electrical,Jamuna Const.,Arc flash,Critical,3,1318118.0,1,2.4,0,2026-05-21,11,3
+INC-0208,2026-05-23 16:29:00,Z3-Crane-Lifting,Padma Builders,Crane overload,Minor,1,22397.0,1,2.7,0,2026-05-23,16,1
+INC-0209,2026-05-23 17:30:00,Z6-Electrical,Jamuna Const.,Arc flash,Near-miss,0,3677.0,1,12.8,0,2026-05-23,17,0
+INC-0210,2026-05-23 23:42:00,Z4-Scaffolding,Jamuna Const.,Struck-by object,Minor,1,13096.0,1,3.6,0,2026-05-23,23,1
+INC-0211,2026-05-25 07:49:00,Z3-Crane-Lifting,Jamuna Const.,Dropped load,Near-miss,0,1828.0,0,,0,2026-05-25,7,0
+INC-0212,2026-05-25 13:13:00,Z6-Electrical,Meghna Infra,Arc flash,Near-miss,0,3291.0,1,63.0,0,2026-05-25,13,0
+INC-0213,2026-05-26 10:26:00,Z5-Material-Store,Jamuna Const.,Manual handling injury,Near-miss,0,4769.0,0,,0,2026-05-26,10,0
+INC-0214,2026-05-27 14:53:00,Z1-Excavation,Padma Builders,Slip/Fall,Near-miss,0,3784.0,1,25.9,0,2026-05-27,14,0
+INC-0215,2026-05-28 09:25:00,Z1-Excavation,Jamuna Const.,Slip/Fall,Major,1,148967.0,1,0.8,0,2026-05-28,9,2
+INC-0216,2026-05-30 09:31:00,Z4-Scaffolding,Padma Builders,Struck-by object,Minor,1,16425.0,1,6.2,0,2026-05-30,9,1
+INC-0217,2026-05-30 12:13:00,Z2-Foundation,BuildRight Ltd,Slip/Fall,Near-miss,0,5478.0,1,7.6,0,2026-05-30,12,0
+INC-0218,2026-05-31 09:43:00,Z6-Electrical,Meghna Infra,Cable trip,Major,1,216157.0,1,4.4,0,2026-05-31,9,2
+INC-0219,2026-05-31 11:38:00,Z6-Electrical,Meghna Infra,Cable trip,Near-miss,0,9435.0,0,,0,2026-05-31,11,0
+INC-0220,2026-06-01 12:12:00,Z4-Scaffolding,Padma Builders,Struck-by object,Minor,1,26155.0,1,11.6,0,2026-06-01,12,1
+INC-0221,2026-06-02 10:17:00,Z4-Scaffolding,Jamuna Const.,Scaffold failure,Minor,1,22670.0,1,7.9,0,2026-06-02,10,1
+INC-0222,2026-06-04 13:25:00,Z4-Scaffolding,Meghna Infra,Scaffold failure,Major,2,191226.0,1,2.2,0,2026-06-04,13,2
+INC-0223,2026-06-04 16:25:00,Z4-Scaffolding,Meghna Infra,Fall from height,Near-miss,0,1640.0,1,15.5,0,2026-06-04,16,0
+INC-0224,2026-06-05 08:08:00,Z1-Excavation,Padma Builders,Slip/Fall,Critical,1,1200924.0,1,16.0,0,2026-06-05,8,3
+INC-0225,2026-06-06 11:29:00,Z6-Electrical,Padma Builders,Arc flash,Near-miss,0,5794.0,1,5.9,0,2026-06-06,11,0
+INC-0226,2026-06-06 11:29:00,Z4-Scaffolding,Meghna Infra,Fall from height,Minor,1,34174.0,0,,0,2026-06-06,11,1
+INC-0227,2026-06-06 14:11:00,Z5-Material-Store,Jamuna Const.,Manual handling injury,Near-miss,0,5912.0,0,,0,2026-06-06,14,0
+INC-0228,2026-06-06 15:34:00,Z1-Excavation,BuildRight Ltd,Trench collapse,Critical,2,742103.0,1,5.3,0,2026-06-06,15,3
+INC-0229,2026-06-06 15:40:00,Z6-Electrical,Meghna Infra,Electric shock,Near-miss,0,6557.0,1,140.7,0,2026-06-06,15,0
+INC-0230,2026-06-08 14:12:00,Z3-Crane-Lifting,Jamuna Const.,Dropped load,Near-miss,0,5232.0,0,,0,2026-06-08,14,0
+INC-0231,2026-06-09 03:29:00,Z1-Excavation,Jamuna Const.,Equipment collision,Near-miss,0,4934.0,1,8.8,0,2026-06-09,3,0
+INC-0232,2026-06-10 14:28:00,Z3-Crane-Lifting,Jamuna Const.,Struck-by object,Critical,3,2482430.0,1,0.5,0,2026-06-10,14,3
+INC-0233,2026-06-10 15:00:00,Z6-Electrical,Meghna Infra,Cable trip,Near-miss,0,4160.0,1,23.1,0,2026-06-10,15,0
+INC-0234,2026-06-11 04:14:00,Z4-Scaffolding,BuildRight Ltd,Fall from height,Near-miss,0,14090.0,1,29.8,0,2026-06-11,4,0
+INC-0235,2026-06-11 22:29:00,Z1-Excavation,Meghna Infra,Slip/Fall,Minor,1,39053.0,1,3.2,0,2026-06-11,22,1
+INC-0236,2026-06-14 17:31:00,Z4-Scaffolding,Meghna Infra,Fall from height,Near-miss,0,1263.0,0,,0,2026-06-14,17,0
+INC-0237,2026-06-14 20:59:00,Z2-Foundation,BuildRight Ltd,Concrete burn,Near-miss,0,5038.0,1,17.2,0,2026-06-14,20,0
+INC-0238,2026-06-15 00:41:00,Z4-Scaffolding,BuildRight Ltd,Scaffold failure,Near-miss,0,5136.0,1,28.9,0,2026-06-15,0,0
+INC-0239,2026-06-15 10:47:00,Z6-Electrical,BuildRight Ltd,Cable trip,Near-miss,0,4293.0,0,,0,2026-06-15,10,0
+INC-0240,2026-06-15 13:03:00,Z6-Electrical,Meghna Infra,Arc flash,Minor,1,32750.0,1,7.6,0,2026-06-15,13,1
+INC-0241,2026-06-15 13:46:00,Z4-Scaffolding,Meghna Infra,Scaffold failure,Near-miss,0,2992.0,0,,0,2026-06-15,13,0
+INC-0242,2026-06-16 01:00:00,Z3-Crane-Lifting,BuildRight Ltd,Dropped load,Minor,1,35901.0,1,0.2,0,2026-06-16,1,1
+INC-0243,2026-06-17 11:04:00,Z1-Excavation,Meghna Infra,Trench collapse,Minor,1,13782.0,1,16.2,0,2026-06-17,11,1
+INC-0244,2026-06-18 08:35:00,Z6-Electrical,Meghna Infra,Electric shock,Near-miss,0,4593.0,1,23.3,0,2026-06-18,8,0
+INC-0245,2026-06-18 09:09:00,Z6-Electrical,BuildRight Ltd,Cable trip,Minor,1,18158.0,1,1.4,0,2026-06-18,9,1
+INC-0246,2026-06-18 13:32:00,Z3-Crane-Lifting,BuildRight Ltd,Crane overload,Critical,6,2564576.0,1,1.5,0,2026-06-18,13,3
+INC-0247,2026-06-20 08:05:00,Z4-Scaffolding,Padma Builders,Fall from height,Near-miss,0,5202.0,0,,0,2026-06-20,8,0
+INC-0248,2026-06-21 09:15:00,Z6-Electrical,Jamuna Const.,Arc flash,Minor,1,26155.0,1,24.4,1,2026-06-21,9,1
+INC-0249,2026-06-21 09:59:00,Z4-Scaffolding,BuildRight Ltd,Scaffold failure,Minor,1,31470.0,1,2.1,0,2026-06-21,9,1
+INC-0250,2026-06-22 12:39:00,Z5-Material-Store,BuildRight Ltd,Forklift collision,Near-miss,0,2839.0,1,4.3,0,2026-06-22,12,0
+INC-0251,2026-06-22 14:45:00,Z1-Excavation,Padma Builders,Slip/Fall,Near-miss,0,6008.0,0,,0,2026-06-22,14,0
+INC-0252,2026-06-22 21:42:00,Z4-Scaffolding,Padma Builders,Scaffold failure,Near-miss,0,4892.0,0,,0,2026-06-22,21,0
+INC-0253,2026-06-25 01:24:00,Z1-Excavation,Meghna Infra,Equipment collision,Near-miss,0,7534.0,1,13.3,0,2026-06-25,1,0
+INC-0254,2026-06-25 03:03:00,Z4-Scaffolding,Meghna Infra,Struck-by object,Minor,1,18652.0,1,2.8,0,2026-06-25,3,1
+INC-0255,2026-06-25 08:37:00,Z4-Scaffolding,Padma Builders,Struck-by object,Minor,1,15578.0,1,8.7,0,2026-06-25,8,1
+INC-0256,2026-06-25 08:39:00,Z6-Electrical,Meghna Infra,Electric shock,Near-miss,0,7405.0,1,110.3,0,2026-06-25,8,0
+INC-0257,2026-06-25 13:44:00,Z4-Scaffolding,Padma Builders,Fall from height,Minor,1,19848.0,1,7.0,0,2026-06-25,13,1
+INC-0258,2026-06-27 02:46:00,Z4-Scaffolding,Jamuna Const.,Struck-by object,Minor,1,13830.0,1,19.2,0,2026-06-27,2,1
+INC-0259,2026-06-28 15:37:00,Z4-Scaffolding,Jamuna Const.,Fall from height,Minor,1,30219.0,1,42.5,0,2026-06-28,15,1
+INC-0260,2026-06-29 06:06:00,Z1-Excavation,Padma Builders,Equipment collision,Near-miss,0,2059.0,1,86.6,0,2026-06-29,6,0
