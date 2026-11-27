@@ -5,7 +5,7 @@ Course : Data Visualization Lab (ADS 0613-216), Fall 2026
 Student: Roll 251035037  |  Project 14 - Construction Site Safety & Cost Visualizer
 
 Features
-  - Modern dark theme, animated background, hero banner, status ticker
+  - GUB green + construction-site theme, animated background, hero banner, status ticker
   - Sidebar filters : date range, contractor selector, zone selector,
                       hazard alert threshold slider, budget overrun threshold slider
   - Auto-generated data story + KPI cards
@@ -16,7 +16,9 @@ Features
   - Synchronized hover tooltips (unified x-axis hover on all time series)
 
 Run:  python -m streamlit run src/stage4_dashboard.py      (run stage1 first)
+Logo: put the university logo at  assets/gub_logo.png  (optional)
 """
+import base64
 import sys
 from pathlib import Path
 
@@ -27,6 +29,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from PIL import Image
 from plotly.subplots import make_subplots
 
 import config as cfg
@@ -34,8 +37,13 @@ import config as cfg
 # ----------------------------------------------------------------------
 # Page setup and constants (Okabe-Ito colour-blind safe palette)
 # ----------------------------------------------------------------------
+LOGO_PATH = cfg.BASE_DIR / "assets" / "gub_logo.png"
+try:
+    _icon = Image.open(LOGO_PATH) if LOGO_PATH.exists() else "🏗️"
+except Exception:
+    _icon = "🏗️"
 st.set_page_config(page_title="Construction Safety & Cost Dashboard",
-                   page_icon="🏗️", layout="wide")
+                   page_icon=_icon, layout="wide")
 
 ZONE_ORDER = list(cfg.ZONES.keys())
 CONTRACTOR_ORDER = list(cfg.CONTRACTORS.keys())
@@ -43,10 +51,25 @@ SEV_ORDER = ["Near-miss", "Minor", "Major", "Critical"]
 RED, AMBER, GREEN, GREY = "#D55E00", "#E69F00", "#009E73", "#888888"
 SEV_COLORS = {"Near-miss": "#56B4E9", "Minor": "#E69F00", "Major": "#D55E00", "Critical": "#CC79A7"}
 CONTRACTOR_COLORS = dict(zip(CONTRACTOR_ORDER, ["#0072B2", "#D55E00", "#009E73", "#E69F00"]))
-LINE_LIGHT = "#E8EEF7"   # reference lines (visible on the dark theme)
+
+# Brand palette: GUB green + construction-site accents
+SOFT_GREEN = "#7FD1A0"
+LINE_LIGHT = "#EEF3EE"   # reference lines (visible on the dark theme)
+# Okabe-Ito colours without blue, used for the zones
+ZONE_COLORS = ["#009E73", "#E69F00", "#D55E00", "#CC79A7", "#F0E442", "#999999"]
 
 # Sequential colour scale for hazard: light yellow (low) -> dark red (high)
 HAZARD_SCALE = "YlOrRd"
+
+
+@st.cache_data
+def logo_html() -> str:
+    """University logo as inline image (falls back to an emoji if the file is missing)."""
+    if LOGO_PATH.exists():
+        b64 = base64.b64encode(LOGO_PATH.read_bytes()).decode()
+        return f'<img class="hero-logo" src="data:image/png;base64,{b64}" alt="GUB logo">'
+    return '<div class="hero-logo-fallback">🏗️</div>'
+
 
 # ----------------------------------------------------------------------
 # Global styling: animated background, hero, ticker, cards
@@ -56,28 +79,29 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 
-/* Animated gradient + blueprint grid */
+/* Animated dark-green gradient + blueprint grid */
 .stApp {
-  background: linear-gradient(-45deg, #0b1220, #101a30, #0d2235, #141b2d);
+  background: linear-gradient(-45deg, #0c1411, #0f1b16, #12211a, #0d1613);
   background-size: 400% 400%;
   animation: bgShift 28s ease infinite;
 }
 .stApp::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 @keyframes bgShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 
-/* Floating construction shapes */
+/* Floating construction shapes (green and safety yellow) */
 .bg-shapes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .bg-shapes span {
   position: absolute; bottom: -120px; display: block;
-  border: 1px solid rgba(86,180,233,.28); background: rgba(86,180,233,.05);
+  border: 1px solid rgba(31,160,90,.35); background: rgba(31,160,90,.06);
   animation: floatUp linear infinite;
 }
+.bg-shapes span:nth-child(3n) { border-color: rgba(242,183,5,.30); background: rgba(242,183,5,.05); }
 .bg-shapes span:nth-child(1){left:6%;  width:50px;height:50px;animation-duration:26s;animation-delay:0s}
 .bg-shapes span:nth-child(2){left:18%; width:90px;height:90px;animation-duration:34s;animation-delay:4s;border-radius:50%}
 .bg-shapes span:nth-child(3){left:32%; width:36px;height:36px;animation-duration:22s;animation-delay:8s}
@@ -94,21 +118,30 @@ footer { visibility: hidden; }
 
 /* Sidebar */
 section[data-testid="stSidebar"] {
-  background: rgba(10,16,30,.88); backdrop-filter: blur(10px);
+  background: rgba(9,15,12,.92); backdrop-filter: blur(10px);
   border-right: 1px solid rgba(255,255,255,.08);
 }
 
-/* Hero */
+/* Hero with caution-tape edge */
 .hero {
-  padding: 28px 32px; border-radius: 18px; margin-bottom: 18px;
-  background: linear-gradient(120deg, rgba(86,180,233,.18), rgba(0,158,115,.10));
-  border: 1px solid rgba(255,255,255,.10); box-shadow: 0 10px 40px rgba(0,0,0,.35);
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px;
+  padding: 34px 32px 26px 32px; border-radius: 18px; margin-bottom: 18px;
+  background: linear-gradient(120deg, rgba(31,160,90,.22), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.10); box-shadow: 0 10px 40px rgba(0,0,0,.40);
 }
+.hero::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+  background: repeating-linear-gradient(45deg, #F2B705 0 14px, #161a17 14px 28px);
+}
+.hero-logo { height: 96px; width: auto; flex-shrink: 0; filter: drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
+.hero-logo-fallback { font-size: 3.4rem; flex-shrink: 0; }
 .hero-badge { display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:1.5px;
-  padding:4px 12px; border-radius:999px; background:rgba(86,180,233,.2); color:#56B4E9; }
-.hero h1 { margin:10px 0 0 0; font-size:2.3rem; font-weight:800; padding:0; }
-.hero-sub { font-size:1.15rem; opacity:.9; margin:2px 0 8px 0; }
+  padding:4px 12px; border-radius:999px; background:rgba(242,183,5,.16); color:#F2B705;
+  border:1px solid rgba(242,183,5,.35); }
+.hero h1 { margin:10px 0 0 0; font-size:2.2rem; font-weight:800; padding:0; line-height:1.15; }
+.hero-sub { font-size:1.15rem; opacity:.92; margin:4px 0 8px 0; color:#7FD1A0; font-weight:600; }
 .hero-meta { font-size:.85rem; opacity:.65; }
+@media (max-width: 700px) { .hero { flex-direction: column; align-items: flex-start; } }
 
 /* Ticker */
 .ticker { overflow:hidden; white-space:nowrap; border-radius:999px; margin-bottom:18px;
@@ -119,13 +152,21 @@ section[data-testid="stSidebar"] {
 .tk-item em { font-style:normal; font-weight:800; margin-left:4px; }
 @keyframes tk { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
+/* Data story box (replaces the default blue info box) */
+div[data-testid="stAlert"] {
+  background: rgba(31,160,90,.09); border: 1px solid rgba(31,160,90,.35);
+  border-left: 6px solid #F2B705; border-radius: 12px;
+}
+div[data-testid="stAlert"] p, div[data-testid="stAlert"] li { color: #EEF3EE; }
+div[data-testid="stAlert"] strong { color: #F2B705; }
+
 /* KPI cards */
 div[data-testid="stMetric"] {
   background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
   border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.25);
   transition: transform .2s ease, border-color .2s ease;
 }
-div[data-testid="stMetric"]:hover { transform: translateY(-4px); border-color: rgba(86,180,233,.6); }
+div[data-testid="stMetric"]:hover { transform: translateY(-4px); border-color: rgba(31,160,90,.8); }
 
 /* Alert cards */
 .acard { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08);
@@ -253,10 +294,13 @@ def pct_over(df: pd.DataFrame) -> float:
 # ----------------------------------------------------------------------
 st.markdown(f"""
 <div class="hero">
-  <span class="hero-badge">PROJECT 14 · DATA VISUALIZATION LAB</span>
-  <h1>🏗️ {cfg.SITE_NAME}</h1>
-  <div class="hero-sub">Safety &amp; Cost Intelligence Dashboard</div>
-  <div class="hero-meta">ADS 0613-216 · Roll {cfg.ROLL_NUMBER} · {d0:%d %b %Y} → {d1:%d %b %Y}</div>
+  {logo_html()}
+  <div>
+    <span class="hero-badge">PROJECT 14 · DATA VISUALIZATION LAB</span>
+    <h1>{cfg.SITE_NAME}</h1>
+    <div class="hero-sub">Safety &amp; Cost Intelligence Dashboard</div>
+    <div class="hero-meta">Green University of Bangladesh · ADS 0613-216 · Roll {cfg.ROLL_NUMBER} · {d0:%d %b %Y} → {d1:%d %b %Y}</div>
+  </div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -363,7 +407,7 @@ with tab_safety:
             g = go.Figure(go.Indicator(
                 mode="gauge+number", value=v, number={"valueformat": ".2f"},
                 title={"text": z, "font": {"size": 14}},
-                gauge={"axis": {"range": [0, 1]}, "bar": {"color": "#E8EEF7"},
+                gauge={"axis": {"range": [0, 1]}, "bar": {"color": LINE_LIGHT},
                        "steps": [{"range": [0, 0.9 * hazard_thr], "color": GREEN},
                                  {"range": [0.9 * hazard_thr, hazard_thr], "color": AMBER},
                                  {"range": [hazard_thr, 1], "color": RED}],
@@ -548,7 +592,7 @@ with tab_equip:
         gantt = pd.concat([ms.assign(type="Planned", start=ms["p_start"], end=ms["p_end"]),
                            ms.assign(type="Actual", start=ms["a_start"], end=ms["a_end"])])
         fig = px.timeline(gantt, x_start="start", x_end="end", y="milestone", color="type",
-                          color_discrete_map={"Planned": "#56B4E9", "Actual": RED},
+                          color_discrete_map={"Planned": SOFT_GREEN, "Actual": RED},
                           category_orders={"milestone": order},
                           hover_data={"delay": ":.1f"})
         fig.update_yaxes(autorange="reversed", title="")
@@ -587,6 +631,7 @@ with tab_forecast:
             .reset_index().sort_values("week_start"))
     wk["Week of"] = wk["week_start"].dt.strftime("%d %b %Y")
     fig = px.bar(wk, x="zone", y="hazard_index", color="zone", animation_frame="Week of",
+                 color_discrete_sequence=ZONE_COLORS,
                  category_orders={"zone": [z for z in ZONE_ORDER if z in zones]},
                  range_y=[0, float(wk["hazard_index"].max()) * 1.15],
                  labels={"hazard_index": "Mean hazard index", "zone": ""})
@@ -611,7 +656,7 @@ with tab_forecast:
             sd = float(np.std(fit.resid))
             fig = go.Figure()
             fig.add_scatter(x=ser.index, y=ser.values, name="Observed",
-                            line=dict(color="#56B4E9", width=2))
+                            line=dict(color=SOFT_GREEN, width=2))
             fig.add_scatter(x=fc.index, y=fc.values + 1.96 * sd, mode="lines",
                             line=dict(width=0), showlegend=False, hoverinfo="skip")
             fig.add_scatter(x=fc.index, y=fc.values - 1.96 * sd, mode="lines",
@@ -645,7 +690,7 @@ with tab_forecast:
     fig = go.Figure()
     fig.add_trace(go.Scattergl(x=normal["timestamp"], y=normal[metric], mode="markers",
                                name="Normal",
-                               marker=dict(size=3, color="#56B4E9", opacity=0.35)))
+                               marker=dict(size=3, color=SOFT_GREEN, opacity=0.35)))
     fig.add_trace(go.Scattergl(x=A[A["anomaly"]]["timestamp"], y=A[A["anomaly"]][metric],
                                mode="markers", name="Anomaly (|z| > 3)",
                                marker=dict(size=7, color=RED, symbol="x")))
@@ -696,7 +741,7 @@ or aggregation, and a clear purpose limited to safety.
 # Footer
 # ----------------------------------------------------------------------
 st.markdown("""
-<div style="text-align:center;opacity:.65;font-size:.85rem;margin-top:40px;padding:18px;
+<div style="text-align:center;opacity:.7;font-size:.85rem;margin-top:40px;padding:18px;
 border-top:1px solid rgba(255,255,255,.1)">
 Green University of Bangladesh · Department of AI and Data Science<br>
 Built by Mehedi Hasan Ashik ·
