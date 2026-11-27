@@ -5,11 +5,14 @@ Course : Data Visualization Lab (ADS 0613-216), Fall 2026
 Student: Roll 251035037  |  Project 14 - Construction Site Safety & Cost Visualizer
 
 Features
+  - Modern dark theme, animated background, hero banner, status ticker
   - Sidebar filters : date range, contractor selector, zone selector,
                       hazard alert threshold slider, budget overrun threshold slider
   - Auto-generated data story + KPI cards
   - Safety alert cards per zone and budget alert cards per contractor
-  - Tabs : Safety | Cost | Equipment & Schedule | Data
+  - Tabs : Safety | Cost | Equipment & Schedule | Data |
+           Time-lapse & Forecast | About & Methodology
+  - Zone risk gauges, animated hazard time-lapse, 14-day forecast, anomaly detection
   - Synchronized hover tooltips (unified x-axis hover on all time series)
 
 Run:  python -m streamlit run src/stage4_dashboard.py      (run stage1 first)
@@ -31,7 +34,8 @@ import config as cfg
 # ----------------------------------------------------------------------
 # Page setup and constants (Okabe-Ito colour-blind safe palette)
 # ----------------------------------------------------------------------
-st.set_page_config(page_title="Construction Safety & Cost Dashboard", layout="wide")
+st.set_page_config(page_title="Construction Safety & Cost Dashboard",
+                   page_icon="🏗️", layout="wide")
 
 ZONE_ORDER = list(cfg.ZONES.keys())
 CONTRACTOR_ORDER = list(cfg.CONTRACTORS.keys())
@@ -39,9 +43,109 @@ SEV_ORDER = ["Near-miss", "Minor", "Major", "Critical"]
 RED, AMBER, GREEN, GREY = "#D55E00", "#E69F00", "#009E73", "#888888"
 SEV_COLORS = {"Near-miss": "#56B4E9", "Minor": "#E69F00", "Major": "#D55E00", "Critical": "#CC79A7"}
 CONTRACTOR_COLORS = dict(zip(CONTRACTOR_ORDER, ["#0072B2", "#D55E00", "#009E73", "#E69F00"]))
+LINE_LIGHT = "#E8EEF7"   # reference lines (visible on the dark theme)
 
 # Sequential colour scale for hazard: light yellow (low) -> dark red (high)
 HAZARD_SCALE = "YlOrRd"
+
+# ----------------------------------------------------------------------
+# Global styling: animated background, hero, ticker, cards
+# ----------------------------------------------------------------------
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+
+/* Animated gradient + blueprint grid */
+.stApp {
+  background: linear-gradient(-45deg, #0b1220, #101a30, #0d2235, #141b2d);
+  background-size: 400% 400%;
+  animation: bgShift 28s ease infinite;
+}
+.stApp::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@keyframes bgShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* Floating construction shapes */
+.bg-shapes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.bg-shapes span {
+  position: absolute; bottom: -120px; display: block;
+  border: 1px solid rgba(86,180,233,.28); background: rgba(86,180,233,.05);
+  animation: floatUp linear infinite;
+}
+.bg-shapes span:nth-child(1){left:6%;  width:50px;height:50px;animation-duration:26s;animation-delay:0s}
+.bg-shapes span:nth-child(2){left:18%; width:90px;height:90px;animation-duration:34s;animation-delay:4s;border-radius:50%}
+.bg-shapes span:nth-child(3){left:32%; width:36px;height:36px;animation-duration:22s;animation-delay:8s}
+.bg-shapes span:nth-child(4){left:46%; width:70px;height:70px;animation-duration:30s;animation-delay:2s}
+.bg-shapes span:nth-child(5){left:60%; width:110px;height:110px;animation-duration:40s;animation-delay:10s;border-radius:50%}
+.bg-shapes span:nth-child(6){left:72%; width:44px;height:44px;animation-duration:24s;animation-delay:6s}
+.bg-shapes span:nth-child(7){left:84%; width:80px;height:80px;animation-duration:32s;animation-delay:1s}
+.bg-shapes span:nth-child(8){left:94%; width:56px;height:56px;animation-duration:28s;animation-delay:12s;border-radius:50%}
+@keyframes floatUp { from{transform:translateY(0) rotate(0deg);opacity:0} 15%{opacity:1} to{transform:translateY(-120vh) rotate(360deg);opacity:0} }
+
+.block-container { position: relative; z-index: 1; padding-top: 2rem; }
+header[data-testid="stHeader"] { background: transparent; }
+footer { visibility: hidden; }
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+  background: rgba(10,16,30,.88); backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+
+/* Hero */
+.hero {
+  padding: 28px 32px; border-radius: 18px; margin-bottom: 18px;
+  background: linear-gradient(120deg, rgba(86,180,233,.18), rgba(0,158,115,.10));
+  border: 1px solid rgba(255,255,255,.10); box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+.hero-badge { display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:1.5px;
+  padding:4px 12px; border-radius:999px; background:rgba(86,180,233,.2); color:#56B4E9; }
+.hero h1 { margin:10px 0 0 0; font-size:2.3rem; font-weight:800; padding:0; }
+.hero-sub { font-size:1.15rem; opacity:.9; margin:2px 0 8px 0; }
+.hero-meta { font-size:.85rem; opacity:.65; }
+
+/* Ticker */
+.ticker { overflow:hidden; white-space:nowrap; border-radius:999px; margin-bottom:18px;
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); padding:8px 0; }
+.tk-track { display:inline-block; animation: tk 45s linear infinite; }
+.ticker:hover .tk-track { animation-play-state: paused; }
+.tk-item { margin: 0 34px; font-size:.9rem; }
+.tk-item em { font-style:normal; font-weight:800; margin-left:4px; }
+@keyframes tk { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* KPI cards */
+div[data-testid="stMetric"] {
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transition: transform .2s ease, border-color .2s ease;
+}
+div[data-testid="stMetric"]:hover { transform: translateY(-4px); border-color: rgba(86,180,233,.6); }
+
+/* Alert cards */
+.acard { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08);
+  padding: 12px 16px; border-radius: 12px; margin-bottom: 12px; transition: transform .2s ease; }
+.acard:hover { transform: translateY(-3px); }
+.acard-title { font-weight: 700; }
+.acard-status { font-weight: 800; letter-spacing: .6px; }
+.acard-body { font-size: .85rem; opacity: .9; }
+
+/* Tabs */
+button[data-baseweb="tab"] { font-weight: 600; font-size: 1rem; }
+
+/* Accessibility: motion off for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .stApp, .bg-shapes span, .tk-track { animation: none !important; }
+}
+</style>
+<div class="bg-shapes"><span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span></div>
+""", unsafe_allow_html=True)
 
 
 # ----------------------------------------------------------------------
@@ -71,11 +175,10 @@ def load_data():
 
 def card(title: str, status: str, body: str, color: str) -> str:
     """HTML alert card. Status is always written as text (not colour alone)."""
-    return (f'<div style="border-left:8px solid {color};background:rgba(128,128,128,0.10);'
-            f'padding:10px 14px;border-radius:6px;margin-bottom:10px">'
-            f'<div style="font-weight:700">{title}</div>'
-            f'<div style="color:{color};font-weight:800;letter-spacing:0.5px">{status}</div>'
-            f'<div style="font-size:0.85rem;opacity:0.9">{body}</div></div>')
+    return (f'<div class="acard" style="border-left:6px solid {color}">'
+            f'<div class="acard-title">{title}</div>'
+            f'<div class="acard-status" style="color:{color}">{status}</div>'
+            f'<div class="acard-body">{body}</div></div>')
 
 
 try:
@@ -146,11 +249,29 @@ def pct_over(df: pd.DataFrame) -> float:
 
 
 # ----------------------------------------------------------------------
-# Header, data story, KPIs
+# Hero, ticker, data story, KPIs
 # ----------------------------------------------------------------------
-st.title(f"{cfg.SITE_NAME}: Safety & Cost Dashboard")
-st.caption(f"Data Visualization Lab (ADS 0613-216) | Project 14 | Roll {cfg.ROLL_NUMBER} | "
-           f"{d0:%d %b %Y} to {d1:%d %b %Y}")
+st.markdown(f"""
+<div class="hero">
+  <span class="hero-badge">PROJECT 14 · DATA VISUALIZATION LAB</span>
+  <h1>🏗️ {cfg.SITE_NAME}</h1>
+  <div class="hero-sub">Safety &amp; Cost Intelligence Dashboard</div>
+  <div class="hero-meta">ADS 0613-216 · Roll {cfg.ROLL_NUMBER} · {d0:%d %b %Y} → {d1:%d %b %Y}</div>
+</div>
+""", unsafe_allow_html=True)
+
+# Scrolling status ticker (built from the filtered data)
+_rec = S[S["date"] > d1 - pd.Timedelta(days=7)].groupby("zone")["hazard_index"].quantile(0.95)
+_items = []
+for _z, _v in _rec.items():
+    _tag = "ALERT" if _v >= hazard_thr else "WATCH" if _v >= 0.9 * hazard_thr else "SAFE"
+    _col = RED if _tag == "ALERT" else AMBER if _tag == "WATCH" else GREEN
+    _items.append(f'<span class="tk-item"><b>{_z}</b> hazard p95 {_v:.2f} '
+                  f'<em style="color:{_col}">{_tag}</em></span>')
+_items.append(f'<span class="tk-item"><b>Cost vs plan</b> {pct_over(B):+.1f}%</span>')
+_items.append(f'<span class="tk-item"><b>Incidents</b> {len(I)}</span>')
+st.markdown(f'<div class="ticker"><div class="tk-track">{"".join(_items) * 2}</div></div>',
+            unsafe_allow_html=True)
 
 story = []
 if len(I):
@@ -227,11 +348,29 @@ for i, c in enumerate([c for c in CONTRACTOR_ORDER if c in contractors]):
 # ----------------------------------------------------------------------
 # Tabs
 # ----------------------------------------------------------------------
-tab_safety, tab_cost, tab_equip, tab_data = st.tabs(
-    ["Safety", "Cost", "Equipment & Schedule", "Data"])
+tab_safety, tab_cost, tab_equip, tab_data, tab_forecast, tab_about = st.tabs(
+    ["Safety", "Cost", "Equipment & Schedule", "Data",
+     "Time-lapse & Forecast", "About & Methodology"])
 
 # ======================= SAFETY =======================
 with tab_safety:
+    # ---- Zone risk gauges
+    st.markdown("#### Zone risk gauges (p95 hazard, last 7 days)")
+    gz = [z for z in ZONE_ORDER if z in zones]
+    for r in range(0, len(gz), 3):
+        for col, z in zip(st.columns(3), gz[r:r + 3]):
+            v = float(np.nan_to_num(p95.get(z, np.nan)))
+            g = go.Figure(go.Indicator(
+                mode="gauge+number", value=v, number={"valueformat": ".2f"},
+                title={"text": z, "font": {"size": 14}},
+                gauge={"axis": {"range": [0, 1]}, "bar": {"color": "#E8EEF7"},
+                       "steps": [{"range": [0, 0.9 * hazard_thr], "color": GREEN},
+                                 {"range": [0.9 * hazard_thr, hazard_thr], "color": AMBER},
+                                 {"range": [hazard_thr, 1], "color": RED}],
+                       "threshold": {"line": {"color": "white", "width": 3}, "value": hazard_thr}}))
+            g.update_layout(height=210, margin=dict(l=20, r=20, t=45, b=10))
+            col.plotly_chart(g, width="stretch", key=f"gauge_{z}")
+
     left, right = st.columns([1.1, 1])
 
     with left:
@@ -296,9 +435,9 @@ with tab_safety:
     fig.add_scatter(x=daily["date"], y=daily["hazard"], name="Mean hazard",
                     line=dict(color=RED, width=2.5), secondary_y=False)
     fig.add_scatter(x=daily["date"], y=daily["peak"], name="Peak hazard",
-                    line=dict(color="#555555", width=1, dash="dot"), secondary_y=False)
+                    line=dict(color="#AAAAAA", width=1, dash="dot"), secondary_y=False)
     fig.add_scatter(x=daily["date"], y=[hazard_thr] * len(daily), name="Alert threshold",
-                    line=dict(color="black", width=1.5, dash="dash"), secondary_y=False)
+                    line=dict(color=LINE_LIGHT, width=1.5, dash="dash"), secondary_y=False)
     max_rain = float(M["rain_mm"].max()) if len(M) else 1.0
     fig.update_yaxes(title_text="Hazard index", secondary_y=False)
     fig.update_yaxes(title_text="Rainfall (mm)", secondary_y=True, showgrid=False,
@@ -349,7 +488,7 @@ with tab_cost:
         fig = px.line(Dv, x="date", y="roll", color="contractor",
                       color_discrete_map=CONTRACTOR_COLORS,
                       labels={"roll": "Cost variance (%)", "date": ""})
-        fig.add_hline(y=budget_thr, line_dash="dash", line_color="black",
+        fig.add_hline(y=budget_thr, line_dash="dash", line_color=LINE_LIGHT,
                       annotation_text=f"Threshold {budget_thr}%")
         fig.update_layout(height=380, hovermode="x unified", margin=dict(l=10, r=10, t=10, b=10))
         st.plotly_chart(fig, width="stretch")
@@ -361,7 +500,7 @@ with tab_cost:
                      color_discrete_map=CONTRACTOR_COLORS,
                      category_orders={"contractor": CONTRACTOR_ORDER},
                      labels={"cost_variance_pct": "Cost variance (%)", "category": ""})
-        fig.add_hline(y=0, line_color="black", line_width=1)
+        fig.add_hline(y=0, line_color=LINE_LIGHT, line_width=1)
         fig.update_layout(height=400, margin=dict(l=10, r=10, t=10, b=10))
         st.plotly_chart(fig, width="stretch")
     with c4:
@@ -438,4 +577,129 @@ with tab_data:
                                df.to_csv(index=False).encode("utf-8"), fname, "text/csv",
                                key=fname)
 
-st.caption("Course project | Green University of Bangladesh | Department of AI and Data Science")
+# ======================= TIME-LAPSE, FORECAST, ANOMALY =======================
+with tab_forecast:
+    # ---- 1. Animated time-lapse
+    st.markdown("#### Hazard time-lapse (weekly mean by zone). Press play")
+    wk = S.copy()
+    wk["week_start"] = wk["date"].dt.to_period("W").dt.start_time
+    wk = (wk.groupby(["week_start", "zone"])["hazard_index"].mean()
+            .reset_index().sort_values("week_start"))
+    wk["Week of"] = wk["week_start"].dt.strftime("%d %b %Y")
+    fig = px.bar(wk, x="zone", y="hazard_index", color="zone", animation_frame="Week of",
+                 category_orders={"zone": [z for z in ZONE_ORDER if z in zones]},
+                 range_y=[0, float(wk["hazard_index"].max()) * 1.15],
+                 labels={"hazard_index": "Mean hazard index", "zone": ""})
+    fig.add_hline(y=hazard_thr, line_dash="dash", line_color=LINE_LIGHT,
+                  annotation_text="Alert threshold")
+    fig.update_layout(height=420, showlegend=False, margin=dict(l=10, r=10, t=10, b=10))
+    st.plotly_chart(fig, width="stretch")
+
+    # ---- 2. Forecast
+    st.markdown("#### 14-day hazard forecast")
+    ser = S.groupby("date")["hazard_index"].mean().asfreq("D").interpolate()
+    if len(ser) < 21:
+        st.info("Select at least 21 days in the sidebar to see the forecast.")
+    else:
+        try:
+            from statsmodels.tsa.holtwinters import ExponentialSmoothing
+            kw = dict(trend="add", damped_trend=True, initialization_method="estimated")
+            if len(ser) >= 28:
+                kw.update(seasonal="add", seasonal_periods=7)
+            fit = ExponentialSmoothing(ser, **kw).fit()
+            fc = fit.forecast(14)
+            sd = float(np.std(fit.resid))
+            fig = go.Figure()
+            fig.add_scatter(x=ser.index, y=ser.values, name="Observed",
+                            line=dict(color="#56B4E9", width=2))
+            fig.add_scatter(x=fc.index, y=fc.values + 1.96 * sd, mode="lines",
+                            line=dict(width=0), showlegend=False, hoverinfo="skip")
+            fig.add_scatter(x=fc.index, y=fc.values - 1.96 * sd, mode="lines",
+                            line=dict(width=0), fill="tonexty",
+                            fillcolor="rgba(230,159,0,0.20)", name="95% range")
+            fig.add_scatter(x=fc.index, y=fc.values, name="Forecast",
+                            line=dict(color=AMBER, width=2.5, dash="dash"))
+            fig.add_hline(y=hazard_thr, line_dash="dot", line_color=LINE_LIGHT,
+                          annotation_text="Alert threshold")
+            fig.update_layout(height=380, hovermode="x unified",
+                              margin=dict(l=10, r=10, t=10, b=10),
+                              yaxis_title="Mean hazard index",
+                              legend=dict(orientation="h", y=1.12))
+            st.plotly_chart(fig, width="stretch")
+            st.caption("Method: damped Holt-Winters exponential smoothing; shaded band is "
+                       "±1.96 × residual standard deviation. Indicative only, not a guarantee.")
+        except Exception as e:
+            st.warning(f"Forecast could not be fitted for this selection ({e}).")
+
+    # ---- 3. Anomaly detection
+    st.markdown("#### Sensor anomaly detection")
+    metric = st.selectbox("Sensor", ["noise_db", "dust_pm25", "vibration_mm_s"])
+    A = S[["timestamp", "zone", metric]].copy()
+    A["z"] = A.groupby("zone")[metric].transform(lambda s: (s - s.mean()) / s.std())
+    A["anomaly"] = A["z"].abs() > 3
+    a1, a2 = st.columns(2)
+    a1.metric("Anomalous readings", f"{int(A['anomaly'].sum()):,}")
+    a2.metric("Share of all readings", f"{A['anomaly'].mean() * 100:.2f}%")
+    normal = A[~A["anomaly"]]
+    normal = normal.sample(min(len(normal), 4000), random_state=cfg.SEED)
+    fig = go.Figure()
+    fig.add_trace(go.Scattergl(x=normal["timestamp"], y=normal[metric], mode="markers",
+                               name="Normal",
+                               marker=dict(size=3, color="#56B4E9", opacity=0.35)))
+    fig.add_trace(go.Scattergl(x=A[A["anomaly"]]["timestamp"], y=A[A["anomaly"]][metric],
+                               mode="markers", name="Anomaly (|z| > 3)",
+                               marker=dict(size=7, color=RED, symbol="x")))
+    fig.update_layout(height=380, margin=dict(l=10, r=10, t=10, b=10), yaxis_title=metric,
+                      legend=dict(orientation="h", y=1.12))
+    st.plotly_chart(fig, width="stretch")
+    st.caption("A reading is flagged when it is more than 3 standard deviations from its "
+               "own zone's mean (z-score rule).")
+
+# ======================= ABOUT & METHODOLOGY =======================
+with tab_about:
+    st.markdown("#### About this project")
+    st.markdown(f"""
+Safety and cost analytics for the **{cfg.SITE_NAME}**, built for the Data Visualization Lab
+(ADS 0613-216), Green University of Bangladesh.
+
+**Data.** The dataset is **synthetic**, generated with a fixed random seed (the roll number),
+so every result is reproducible. It covers sensors, worker GPS, daily budget, equipment usage,
+incidents and milestone tasks.
+
+**Pipeline.** Stage 1 cleaning (missing values, GPS and sensor outliers, budget ratios; see
+`cleaning_log.csv`) → Stage 2 static charts → Stage 3 spatial and time analysis →
+Stage 4 this dashboard → Stage 5 statistics and ethics.
+
+**How to read the alerts.**
+- Zone status uses the 95th-percentile hazard index of the last 7 days in the selected range.
+- ALERT when it is at or above the threshold, WATCH from 90% of the threshold, otherwise SAFE.
+- Cost overrun = actual cost ÷ planned cost − 1. Status is always written as text, not colour alone.
+- Sensor and equipment data are site-wide, so the contractor filter does not apply to them.
+
+**Limitations.** Synthetic data may not match a real site. The forecast is a simple statistical
+model and the anomaly rule assumes roughly normal readings.
+
+**Ethics.** Worker GPS here is simulated. On a real site, tracking needs consent, anonymisation
+or aggregation, and a clear purpose limited to safety.
+""")
+    st.markdown("#### Data dictionary (main columns)")
+    st.dataframe(pd.DataFrame({
+        "Column": ["hazard_index", "noise_db", "dust_pm25", "vibration_mm_s",
+                   "planned_cost_bdt", "actual_cost_bdt", "cost_variance_pct", "delay_days"],
+        "Meaning": ["Composite hazard score per zone-hour (0 to 1)", "Noise level (dB)",
+                    "Fine dust PM2.5", "Vibration (mm/s)", "Planned daily cost (BDT)",
+                    "Actual daily cost (BDT)", "Actual vs planned cost (%)",
+                    "Days a milestone finished late"]}),
+        width="stretch", hide_index=True)
+
+# ----------------------------------------------------------------------
+# Footer
+# ----------------------------------------------------------------------
+st.markdown("""
+<div style="text-align:center;opacity:.65;font-size:.85rem;margin-top:40px;padding:18px;
+border-top:1px solid rgba(255,255,255,.1)">
+Green University of Bangladesh · Department of AI and Data Science<br>
+Built by Mehedi Hasan Ashik ·
+<a href="https://github.com/Mehedi-Ashik/construction-data-visualization" target="_blank">GitHub</a>
+</div>
+""", unsafe_allow_html=True)
