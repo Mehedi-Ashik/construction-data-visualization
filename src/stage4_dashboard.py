@@ -40,6 +40,9 @@ RED, AMBER, GREEN, GREY = "#D55E00", "#E69F00", "#009E73", "#888888"
 SEV_COLORS = {"Near-miss": "#56B4E9", "Minor": "#E69F00", "Major": "#D55E00", "Critical": "#CC79A7"}
 CONTRACTOR_COLORS = dict(zip(CONTRACTOR_ORDER, ["#0072B2", "#D55E00", "#009E73", "#E69F00"]))
 
+# Sequential colour scale for hazard: light yellow (low) -> dark red (high)
+HAZARD_SCALE = "YlOrRd"
+
 
 # ----------------------------------------------------------------------
 # Data loading (cached)
@@ -252,8 +255,8 @@ with tab_safety:
             text[np.ix_(ym, xm)] = (f"<b>{zone}</b><br>Mean hazard: {h:.3f}<br>"
                                     f"Alert hours: {z_stats.loc[zone, 'alert'] * 100:.1f}%<br>"
                                     f"Incidents: {z_stats.loc[zone, 'incidents']}")
-        fig = go.Figure(go.Heatmap(x=xs, y=ys, z=zmat, text=text, colorscale="Magma",
-                                   reversescale=True, hovertemplate="%{text}<extra></extra>",
+        fig = go.Figure(go.Heatmap(x=xs, y=ys, z=zmat, text=text, colorscale=HAZARD_SCALE,
+                                   hovertemplate="%{text}<extra></extra>",
                                    colorbar=dict(title="Mean hazard"), xgap=0, ygap=0))
         for zone, b in cfg.ZONES.items():
             if zone in zones:
@@ -269,8 +272,9 @@ with tab_safety:
                     fig.add_trace(go.Scatter(x=g["x_m"], y=g["y_m"], mode="markers", name=c,
                                              marker=dict(size=3, color=CONTRACTOR_COLORS[c], opacity=0.55),
                                              hovertemplate=f"{c}<extra></extra>"))
-        fig.update_xaxes(range=[0, cfg.SITE_WIDTH_M], title="x (m)")
-        fig.update_yaxes(range=[0, cfg.SITE_LENGTH_M], title="y (m)", scaleanchor="x", scaleratio=1)
+        fig.update_xaxes(range=[0, cfg.SITE_WIDTH_M], title="x (m)", constrain="domain")
+        fig.update_yaxes(range=[0, cfg.SITE_LENGTH_M], title="y (m)",
+                         scaleanchor="x", scaleratio=1, constrain="domain")
         fig.update_layout(height=470, margin=dict(l=10, r=10, t=10, b=10),
                           legend=dict(orientation="h", y=-0.2))
         st.plotly_chart(fig, width="stretch")
@@ -279,7 +283,7 @@ with tab_safety:
         st.markdown("#### Hazard by zone and hour of day")
         piv = (S.pivot_table(index="zone", columns="hour", values="hazard_index", aggfunc="mean")
                  .reindex([z for z in ZONE_ORDER if z in zones]))
-        fig = px.imshow(piv, aspect="auto", color_continuous_scale="Magma_r",
+        fig = px.imshow(piv, aspect="auto", color_continuous_scale=HAZARD_SCALE,
                         labels=dict(x="Hour of day", y="Zone", color="Hazard"))
         fig.update_layout(height=470, margin=dict(l=10, r=10, t=10, b=10))
         st.plotly_chart(fig, width="stretch")
