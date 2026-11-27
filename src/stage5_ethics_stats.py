@@ -335,6 +335,7 @@ def part_b_colour_audit() -> pd.DataFrame:
 def part_b_checklist(counts: pd.DataFrame, lie: float, audit: pd.DataFrame) -> pd.DataFrame:
     dash = audit[(audit["check"] == "CVD distinguishability") & (audit["palette"] == "Dashboard status")]
     naive = audit[(audit["check"] == "CVD distinguishability") & (audit["palette"] == "Naive traffic light")]
+    worst = dash.loc[dash["min_delta_e"].idxmin()]
     rows = [
         ("Bar charts start at zero", "PASS",
          "Incident, equipment-hours and task-delay bars use a zero baseline."),
@@ -344,12 +345,16 @@ def part_b_checklist(counts: pd.DataFrame, lie: float, audit: pd.DataFrame) -> p
          "Hazard vs rainfall uses two y-axes. Mitigation: rain bars hang from the top in a different colour, both axes titled."),
         ("Colour only encoding", "PASS",
          "Alert cards always print the status word (SAFE / WATCH / ALERT / OVER BUDGET) next to the colour."),
-        ("Colour-blind safe palette", "PASS" if dash["min_delta_e"].min() >= 10 else "REVIEW",
-         f"Okabe-Ito status palette min dE {dash['min_delta_e'].min():.0f} vs naive traffic light "
-         f"{naive['min_delta_e'].min():.0f} across simulated deficiencies."),
-        ("Incident data completeness", "BIAS",
-         f"{int(counts['unreported'].sum())} of {int(counts['total'].sum())} incidents were never reported; "
-         "a register-only chart would understate risk for low-reporting contractors."),
+        ("Colour-blind safe palette", "MARGINAL (mitigated)",
+         f"Worst case: {worst['vision']}, {worst['closest_pair']} (dE {worst['min_delta_e']:.0f}, target 20). "
+         f"The naive red/amber/green palette scores dE {naive['min_delta_e'].min():.0f} on this metric, so the "
+         "dashboard palette is not better by distance alone. Every card also prints its status word, "
+         "so colour is never the only cue."),
+        ("Incident data completeness", "FINDING",
+         f"{int(counts['unreported'].sum())} of {int(counts['total'].sum())} incidents were never reported. "
+         "Near-misses are the least reported; major and critical are reported almost always. Differences between "
+         "contractors are not statistically significant, so a register-only chart understates risk overall, "
+         "not for one named contractor."),
         ("Privacy of workers", "PASS",
          "Worker positions are shown as anonymous dots by contractor, never by name or ID."),
     ]

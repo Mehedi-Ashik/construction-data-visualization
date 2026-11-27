@@ -1,0 +1,38 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             delay_days   R-squared:                       0.935
+Model:                            OLS   Adj. R-squared:                  0.931
+Method:                 Least Squares   F-statistic:                     213.4
+Date:                Fri, 27 Nov 2026   Prob (F-statistic):           1.79e-42
+Time:                        11:48:25   Log-Likelihood:                -141.35
+No. Observations:                  80   AIC:                             294.7
+Df Residuals:                      74   BIC:                             309.0
+Df Model:                           5                                         
+Covariance Type:            nonrobust                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+Intercept                    18.4934      2.059      8.982      0.000      14.391      22.596
+rain_days                     0.3969      0.057      6.924      0.000       0.283       0.511
+equipment_breakdown_hours     0.0270      0.026      1.025      0.309      -0.026       0.079
+incident_count                1.0762      0.055     19.493      0.000       0.966       1.186
+avg_hazard_index              7.5923      3.130      2.426      0.018       1.355      13.829
+contractor_efficiency       -19.4269      2.308     -8.418      0.000     -24.025     -14.829
+==============================================================================
+Omnibus:                        5.973   Durbin-Watson:                   1.737
+Prob(Omnibus):                  0.050   Jarque-Bera (JB):                5.318
+Skew:                          -0.511   Prob(JB):                       0.0700
+Kurtosis:                       3.743   Cond. No.                         413.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Standardized coefficients (z-scored variables):
+                           std_beta  std_beta_ci_low  std_beta_ci_high     VIF
+Intercept                    0.0000          -0.0586            0.0586     NaN
+rain_days                    0.2293           0.1633            0.2953  1.2509
+equipment_breakdown_hours    0.0330          -0.0312            0.0973  1.1859
+incident_count               0.7949           0.7136            0.8761  1.8969
+avg_hazard_index             0.0966           0.0172            0.1759  1.8084
+contractor_efficiency       -0.2649          -0.3276           -0.2022  1.1299

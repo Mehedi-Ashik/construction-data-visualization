@@ -1,0 +1,29 @@
+check,palette,vision,min_delta_e,closest_pair,verdict
+CVD distinguishability,Naive traffic light,Normal,77.3,Watch vs Alert,OK
+CVD distinguishability,Naive traffic light,Protanopia,25.3,Safe vs Alert,OK
+CVD distinguishability,Naive traffic light,Deuteranopia,29.1,Watch vs Alert,OK
+CVD distinguishability,Naive traffic light,Tritanopia,73.3,Watch vs Alert,OK
+CVD distinguishability,Dashboard status,Normal,33.4,Watch vs Alert,OK
+CVD distinguishability,Dashboard status,Protanopia,25.2,Watch vs Alert,OK
+CVD distinguishability,Dashboard status,Deuteranopia,18.3,Watch vs Alert,MARGINAL
+CVD distinguishability,Dashboard status,Tritanopia,30.0,Watch vs Alert,OK
+CVD distinguishability,Dashboard severity,Normal,33.4,Minor vs Major,OK
+CVD distinguishability,Dashboard severity,Protanopia,20.7,Near-miss vs Critical,OK
+CVD distinguishability,Dashboard severity,Deuteranopia,18.3,Minor vs Major,MARGINAL
+CVD distinguishability,Dashboard severity,Tritanopia,17.2,Minor vs Critical,MARGINAL
+CVD distinguishability,Dashboard contractors,Normal,33.4,Padma Builders vs Jamuna Const.,OK
+CVD distinguishability,Dashboard contractors,Protanopia,25.2,Padma Builders vs Jamuna Const.,OK
+CVD distinguishability,Dashboard contractors,Deuteranopia,18.3,Padma Builders vs Jamuna Const.,MARGINAL
+CVD distinguishability,Dashboard contractors,Tritanopia,17.0,BuildRight Ltd vs Meghna Infra,MARGINAL
+WCAG text contrast,Naive traffic light,Safe text on white,2.87,ratio,FAIL
+WCAG text contrast,Naive traffic light,Safe text on dark #0E1117,6.59,ratio,PASS AA
+WCAG text contrast,Naive traffic light,Watch text on white,1.64,ratio,FAIL
+WCAG text contrast,Naive traffic light,Watch text on dark #0E1117,11.51,ratio,PASS AA
+WCAG text contrast,Naive traffic light,Alert text on white,4.0,ratio,PASS large text
+WCAG text contrast,Naive traffic light,Alert text on dark #0E1117,4.73,ratio,PASS AA
+WCAG text contrast,Dashboard status,Safe text on white,3.42,ratio,PASS large text
+WCAG text contrast,Dashboard status,Safe text on dark #0E1117,5.52,ratio,PASS AA
+WCAG text contrast,Dashboard status,Watch text on white,2.25,ratio,FAIL
+WCAG text contrast,Dashboard status,Watch text on dark #0E1117,8.39,ratio,PASS AA
+WCAG text contrast,Dashboard status,Alert text on white,3.87,ratio,PASS large text
+WCAG text contrast,Dashboard status,Alert text on dark #0E1117,4.89,ratio,PASS AA

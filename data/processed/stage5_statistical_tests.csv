@@ -1,0 +1,17 @@
+test,statistic,p_value,effect_size,conclusion
+Chi-square: reported vs contractor (all incidents),0.7019,0.8727573500353851,Cramer V=0.05,Not significant
+Chi-square: reported vs contractor (near-misses),1.1074,0.7752854485140157,Cramer V=0.09,Not significant
+ANOVA: reporting delay (h) across contractors,4.7329,0.0032481121821258977,,Significant (p < 0.05)
+Kruskal-Wallis: reporting delay (h) across contractors,12.3173,0.006371549257926895,,Significant (p < 0.05)
+Pearson: rain_mm vs avg_hazard_index,-0.181,0.015022148097828916,r=-0.18,Significant (p < 0.05)
+Spearman: rain_mm vs avg_hazard_index,-0.1839,0.01346484962458903,rho=-0.18,Significant (p < 0.05)
+Pearson: rain_mm vs variance_pct,0.3391,3.224623646148465e-06,r=+0.34,Significant (p < 0.05)
+Spearman: rain_mm vs variance_pct,0.4056,1.6200218147893302e-08,rho=+0.41,Significant (p < 0.05)
+Pearson: avg_hazard_index vs incidents,0.244,0.000964371957686194,r=+0.24,Significant (p < 0.05)
+Spearman: avg_hazard_index vs incidents,0.238,0.001293275338942216,rho=+0.24,Significant (p < 0.05)
+Pearson: worker_hours vs incidents,0.2404,0.0011511349488996286,r=+0.24,Significant (p < 0.05)
+Spearman: worker_hours vs incidents,0.2561,0.0005206452129623049,rho=+0.26,Significant (p < 0.05)
+ANOVA: daily cost variance across contractors,183.1017,4.191711030104784e-88,,Significant (p < 0.05)
+Regression overall F-test (task delay),213.3606,1.7888246774594106e-42,R2=0.94,Significant (p < 0.05)
+Breusch-Pagan test of constant variance,6.3808,0.2709072351873074,,Not significant
+Shapiro-Wilk test of residual normality,0.9769,0.1560961765729515,,Not significant

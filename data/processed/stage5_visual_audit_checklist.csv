@@ -1,0 +1,8 @@
+check,result,evidence_or_action
+Bar charts start at zero,PASS,"Incident, equipment-hours and task-delay bars use a zero baseline."
+Truncated-axis risk,DEMONSTRATED,A truncated axis would exaggerate the contractor overrun gap 8.2x; dashboard avoids it.
+Dual-axis charts,RISK,"Hazard vs rainfall uses two y-axes. Mitigation: rain bars hang from the top in a different colour, both axes titled."
+Colour only encoding,PASS,Alert cards always print the status word (SAFE / WATCH / ALERT / OVER BUDGET) next to the colour.
+Colour-blind safe palette,MARGINAL (mitigated),"Worst case: Deuteranopia, Watch vs Alert (dE 18, target 20). The naive red/amber/green palette scores dE 25 on this metric, so the dashboard palette is not better by distance alone. Every card also prints its status word, so colour is never the only cue."
+Incident data completeness,FINDING,"51 of 260 incidents were never reported. Near-misses are the least reported; major and critical are reported almost always. Differences between contractors are not statistically significant, so a register-only chart understates risk overall, not for one named contractor."
+Privacy of workers,PASS,"Worker positions are shown as anonymous dots by contractor, never by name or ID."
