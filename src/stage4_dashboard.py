@@ -16,9 +16,10 @@ Features
   - Synchronized hover tooltips (unified x-axis hover on all time series)
 
 Run:  python -m streamlit run src/stage4_dashboard.py      (run stage1 first)
-Logo: put the university logo at  assets/gub_logo.png  (optional)
+Assets (optional): assets/gub_logo.svg (or .png) and assets/campus.jpg
 """
 import base64
+import re
 import sys
 from pathlib import Path
 
@@ -29,7 +30,6 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from PIL import Image
 from plotly.subplots import make_subplots
 
 import config as cfg
@@ -37,13 +37,8 @@ import config as cfg
 # ----------------------------------------------------------------------
 # Page setup and constants (Okabe-Ito colour-blind safe palette)
 # ----------------------------------------------------------------------
-LOGO_PATH = cfg.BASE_DIR / "assets" / "gub_logo.png"
-try:
-    _icon = Image.open(LOGO_PATH) if LOGO_PATH.exists() else "🏗️"
-except Exception:
-    _icon = "🏗️"
 st.set_page_config(page_title="Construction Safety & Cost Dashboard",
-                   page_icon=_icon, layout="wide")
+                   page_icon="🏗️", layout="wide")
 
 ZONE_ORDER = list(cfg.ZONES.keys())
 CONTRACTOR_ORDER = list(cfg.CONTRACTORS.keys())
@@ -62,13 +57,23 @@ ZONE_COLORS = ["#009E73", "#E69F00", "#D55E00", "#CC79A7", "#F0E442", "#999999"]
 HAZARD_SCALE = "YlOrRd"
 
 
+ASSETS = cfg.BASE_DIR / "assets"
+_MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+         ".jpeg": "image/jpeg", ".webp": "image/webp"}
+
+
 @st.cache_data
-def logo_html() -> str:
-    """University logo as inline image (falls back to an emoji if the file is missing)."""
-    if LOGO_PATH.exists():
-        b64 = base64.b64encode(LOGO_PATH.read_bytes()).decode()
-        return f'<img class="hero-logo" src="data:image/png;base64,{b64}" alt="GUB logo">'
-    return '<div class="hero-logo-fallback">🏗️</div>'
+def asset_uri(*names: str) -> str:
+    """First existing file from `names` inside assets/, as an inline data URI ('' if none)."""
+    for n in names:
+        f = ASSETS / n
+        if f.exists():
+            return f"data:{_MIME[f.suffix.lower()]};base64," + base64.b64encode(f.read_bytes()).decode()
+    return ""
+
+
+def md_bold(text: str) -> str:
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
 
 
 # ----------------------------------------------------------------------
@@ -122,26 +127,31 @@ section[data-testid="stSidebar"] {
   border-right: 1px solid rgba(255,255,255,.08);
 }
 
-/* Hero with caution-tape edge */
+/* Hero: campus photo banner with caution-tape edge */
 .hero {
-  position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px;
-  padding: 34px 32px 26px 32px; border-radius: 18px; margin-bottom: 18px;
-  background: linear-gradient(120deg, rgba(31,160,90,.22), rgba(255,255,255,.03));
-  border: 1px solid rgba(255,255,255,.10); box-shadow: 0 10px 40px rgba(0,0,0,.40);
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 28px;
+  min-height: 250px; padding: 38px 34px 28px 34px; border-radius: 18px; margin-bottom: 18px;
+  background: linear-gradient(120deg, rgba(31,160,90,.28), rgba(255,255,255,.03));
+  background-size: cover; background-position: center 78%;
+  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 40px rgba(0,0,0,.45);
 }
 .hero::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
   background: repeating-linear-gradient(45deg, #F2B705 0 14px, #161a17 14px 28px);
 }
-.hero-logo { height: 96px; width: auto; flex-shrink: 0; filter: drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
+.logo-badge { background: #fff; border-radius: 14px; padding: 12px 20px; flex-shrink: 0;
+  display: flex; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.logo-badge img { height: 78px; width: auto; display: block; }
 .hero-logo-fallback { font-size: 3.4rem; flex-shrink: 0; }
 .hero-badge { display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:1.5px;
-  padding:4px 12px; border-radius:999px; background:rgba(242,183,5,.16); color:#F2B705;
-  border:1px solid rgba(242,183,5,.35); }
-.hero h1 { margin:10px 0 0 0; font-size:2.2rem; font-weight:800; padding:0; line-height:1.15; }
-.hero-sub { font-size:1.15rem; opacity:.92; margin:4px 0 8px 0; color:#7FD1A0; font-weight:600; }
-.hero-meta { font-size:.85rem; opacity:.65; }
-@media (max-width: 700px) { .hero { flex-direction: column; align-items: flex-start; } }
+  padding:4px 12px; border-radius:999px; background:rgba(0,0,0,.35); color:#F2B705;
+  border:1px solid rgba(242,183,5,.45); }
+.hero h1 { margin:10px 0 0 0; font-size:2.3rem; font-weight:800; padding:0; line-height:1.15;
+  color:#fff; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+.hero-sub { font-size:1.15rem; margin:4px 0 8px 0; color:#7FD1A0; font-weight:700;
+  text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.hero-meta { font-size:.85rem; color:#E3EAE5; opacity:.85; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+@media (max-width: 760px) { .hero { flex-direction: column; align-items: flex-start; } }
 
 /* Ticker */
 .ticker { overflow:hidden; white-space:nowrap; border-radius:999px; margin-bottom:18px;
@@ -152,13 +162,17 @@ section[data-testid="stSidebar"] {
 .tk-item em { font-style:normal; font-weight:800; margin-left:4px; }
 @keyframes tk { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-/* Data story box (replaces the default blue info box) */
-div[data-testid="stAlert"] {
-  background: rgba(31,160,90,.09); border: 1px solid rgba(31,160,90,.35);
-  border-left: 6px solid #F2B705; border-radius: 12px;
-}
-div[data-testid="stAlert"] p, div[data-testid="stAlert"] li { color: #EEF3EE; }
-div[data-testid="stAlert"] strong { color: #F2B705; }
+/* Data story box */
+.story { background: rgba(31,160,90,.09); border: 1px solid rgba(31,160,90,.35);
+  border-left: 6px solid #F2B705; border-radius: 12px; padding: 14px 22px; margin-bottom: 18px; }
+.story-title { color: #F2B705; font-weight: 800; letter-spacing: .5px; }
+.story ul { margin: 8px 0 0 0; padding-left: 20px; }
+.story li { margin: 5px 0; color: #EEF3EE; }
+.story b { color: #F2B705; }
+
+/* Filter chips in the sidebar (force the brand green) */
+span[data-baseweb="tag"] { background-color: #1FA05A !important; }
+span[data-baseweb="tag"] span { color: #ffffff !important; }
 
 /* KPI cards */
 div[data-testid="stMetric"] {
@@ -292,9 +306,16 @@ def pct_over(df: pd.DataFrame) -> float:
 # ----------------------------------------------------------------------
 # Hero, ticker, data story, KPIs
 # ----------------------------------------------------------------------
+_logo_uri = asset_uri("gub_logo.svg", "gub_logo.png")
+_campus_uri = asset_uri("campus.jpg", "campus.jpeg", "campus.webp")
+_hero_style = (
+    "background-image: linear-gradient(90deg, rgba(7,20,13,.96) 0%, rgba(7,20,13,.88) 42%, "
+    f"rgba(7,20,13,.30) 100%), url('{_campus_uri}');" if _campus_uri else "")
+_logo_block = (f'<div class="logo-badge"><img src="{_logo_uri}" alt="Green University of Bangladesh"></div>'
+               if _logo_uri else '<div class="hero-logo-fallback">🏗️</div>')
 st.markdown(f"""
-<div class="hero">
-  {logo_html()}
+<div class="hero" style="{_hero_style}">
+  {_logo_block}
   <div>
     <span class="hero-badge">PROJECT 14 · DATA VISUALIZATION LAB</span>
     <h1>{cfg.SITE_NAME}</h1>
@@ -330,7 +351,9 @@ if len(T):
     story.append(f"**{dl.index[0]}** is the most delayed milestone (average {dl.iloc[0]:.1f} days late).")
 story.append("Use the sidebar to change the period, contractors, zones and alert thresholds. "
              "Every chart and card updates together.")
-st.info("**Data story**\n\n" + "\n".join(f"- {s}" for s in story))
+_story_li = "".join(f"<li>{md_bold(t)}</li>" for t in story)
+st.markdown(f'<div class="story"><div class="story-title">DATA STORY</div><ul>{_story_li}</ul></div>',
+            unsafe_allow_html=True)
 
 k = st.columns(6)
 k[0].metric("Incidents", f"{len(I)}")
