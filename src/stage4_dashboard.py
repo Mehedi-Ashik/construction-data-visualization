@@ -192,6 +192,14 @@ div[data-testid="stMetric"]:hover { transform: translateY(-4px); border-color: r
 /* Tabs */
 button[data-baseweb="tab"] { font-weight: 600; font-size: 1rem; }
 
+/* Compact sizing */
+h4 { font-size: 1.1rem !important; }
+h3 { font-size: 1.35rem !important; }
+div[data-testid="stMetricValue"] { font-size: 1.7rem !important; }
+div[data-testid="stMetricLabel"] p { font-size: .85rem; }
+/* Solid top bar so Share/menu never overlaps the content */
+header[data-testid="stHeader"] { background: rgba(12,20,17,.92) !important; backdrop-filter: blur(8px); }
+
 /* Accessibility: motion off for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   .stApp, .bg-shapes span, .tk-track { animation: none !important; }
@@ -423,18 +431,22 @@ with tab_safety:
     # ---- Zone risk gauges
     st.markdown("#### Zone risk gauges (p95 hazard, last 7 days)")
     gz = [z for z in ZONE_ORDER if z in zones]
-    for r in range(0, len(gz), 3):
-        for col, z in zip(st.columns(3), gz[r:r + 3]):
+    for r in range(0, len(gz), 6):
+        chunk = gz[r:r + 6]
+        for col, z in zip(st.columns(6), chunk):
             v = float(np.nan_to_num(p95.get(z, np.nan)))
             g = go.Figure(go.Indicator(
-                mode="gauge+number", value=v, number={"valueformat": ".2f"},
-                title={"text": z, "font": {"size": 14}},
-                gauge={"axis": {"range": [0, 1]}, "bar": {"color": LINE_LIGHT},
+                mode="gauge+number", value=v,
+                number={"valueformat": ".2f", "font": {"size": 24}},
+                title={"text": z, "font": {"size": 12}},
+                gauge={"axis": {"range": [0, 1], "tickvals": [0, 0.5, 1],
+                                "tickfont": {"size": 9}},
+                       "bar": {"color": LINE_LIGHT, "thickness": 0.35},
                        "steps": [{"range": [0, 0.9 * hazard_thr], "color": GREEN},
                                  {"range": [0.9 * hazard_thr, hazard_thr], "color": AMBER},
                                  {"range": [hazard_thr, 1], "color": RED}],
                        "threshold": {"line": {"color": "white", "width": 3}, "value": hazard_thr}}))
-            g.update_layout(height=210, margin=dict(l=20, r=20, t=45, b=10))
+            g.update_layout(height=150, margin=dict(l=14, r=14, t=38, b=4))
             col.plotly_chart(g, width="stretch", key=f"gauge_{z}")
 
     left, right = st.columns([1.1, 1])
